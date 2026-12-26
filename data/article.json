@@ -37,31 +37,632 @@
                         "linkedIn": "https://www.linkedin.com/in/xin-shang-5b5b40237/"
                 }
         },
-        "experiences": [],
-        "skillGroups": [],
-        "projects": [],
+        "experiences": [
+                {
+                        "id": "edu-1",
+                        "type": "education",
+                        "org": {
+                                "zh": "",
+                                "en": "University of South Australia"
+                        },
+                        "location": {
+                                "zh": "Adelaide, AU",
+                                "en": "Adelaide, AU"
+                        },
+                        "title": {
+                                "zh": "",
+                                "en": "Bachelor of Information Technology"
+                        },
+                        "detail": {
+                                "zh": "",
+                                "en": "Mobile Application Development"
+                        },
+                        "start": "2020-09",
+                        "end": "2023-07"
+                },
+                {
+                        "id": "work-1",
+                        "type": "work",
+                        "org": {
+                                "zh": "",
+                                "en": "UNISA Wing Chun KunFu Club"
+                        },
+                        "location": {
+                                "zh": "Adelaide, AU",
+                                "en": "Adelaide, AU"
+                        },
+                        "title": {
+                                "zh": "",
+                                "en": "Club Management Mobile Application Developer"
+                        },
+                        "detail": {
+                                "zh": "",
+                                "en": "Led a three-person team to completely design and develop the mobile application of the club management system, and deployed it in the user's cloud server after testing. At present, the number of users reaches 100."
+                        },
+                        "start": "2023-07",
+                        "end": "2023-12"
+                }
+        ],
+        "skillGroups": [
+                {
+                        "id": "software-design",
+                        "title": {
+                                "zh": "软件设计",
+                                "en": ""
+                        },
+                        "items": [
+                                {
+                                        "name": {
+                                                "zh": "项目需求文档",
+                                                "en": ""
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "UI设计(pixso)",
+                                                "en": ""
+                                        },
+                                        "level": "basic"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "统一建模语言(UML)",
+                                                "en": ""
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "数据库设计",
+                                                "en": ""
+                                        },
+                                        "level": "expert"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "API文档",
+                                                "en": ""
+                                        },
+                                        "level": "proficient"
+                                }
+                        ]
+                },
+                {
+                        "id": "programming-languages",
+                        "title": {
+                                "zh": "编程语言",
+                                "en": ""
+                        },
+                        "items": [
+                                {
+                                        "name": {
+                                                "zh": "C++",
+                                                "en": "C++"
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "Java",
+                                                "en": "Java"
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "Python",
+                                                "en": "Python"
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "PHP",
+                                                "en": "PHP"
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "JavaScript & TypeScript",
+                                                "en": "JavaScript & TypeScript"
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "HTML & CSS",
+                                                "en": "HTML & CSS"
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "Swift",
+                                                "en": "Swift"
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "SQL",
+                                                "en": "SQL"
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "Shell",
+                                                "en": "Shell"
+                                        },
+                                        "level": "proficient"
+                                }
+                        ]
+                },
+                {
+                        "id": "frontend",
+                        "title": {
+                                "zh": "前端开发",
+                                "en": ""
+                        },
+                        "items": [
+                                {
+                                        "name": {
+                                                "zh": "HTML",
+                                                "en": "HTML"
+                                        },
+                                        "level": "expert"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "CSS",
+                                                "en": "CSS"
+                                        },
+                                        "level": "expert"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "JavaScript",
+                                                "en": "JavaScript"
+                                        },
+                                        "level": "expert"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "Swift (IOS)",
+                                                "en": "Swift (IOS)"
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "Java (Android)",
+                                                "en": "Java (Android)"
+                                        },
+                                        "level": "expert"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "React",
+                                                "en": "React"
+                                        },
+                                        "level": "expert"
+                                }
+                        ]
+                },
+                {
+                        "id": "backend",
+                        "title": {
+                                "zh": "后端开发",
+                                "en": ""
+                        },
+                        "items": [
+                                {
+                                        "name": {
+                                                "zh": "PHP",
+                                                "en": "PHP"
+                                        },
+                                        "level": "expert"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "Java (spring boot)",
+                                                "en": "Java (spring boot)"
+                                        },
+                                        "level": "basic"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "Python",
+                                                "en": "Python"
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "C++",
+                                                "en": "C++"
+                                        },
+                                        "level": "basic"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "MySQL",
+                                                "en": "MySQL"
+                                        },
+                                        "level": "expert"
+                                }
+                        ]
+                },
+                {
+                        "id": "devops",
+                        "title": {
+                                "zh": "管理部署",
+                                "en": ""
+                        },
+                        "items": [
+                                {
+                                        "name": {
+                                                "zh": "Git",
+                                                "en": "Git"
+                                        },
+                                        "level": "basic"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "Linux (Shell)",
+                                                "en": "Linux (Shell)"
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "npm, node.js",
+                                                "en": "npm, node.js"
+                                        },
+                                        "level": "proficient"
+                                },
+                                {
+                                        "name": {
+                                                "zh": "Nginx",
+                                                "en": "Nginx"
+                                        },
+                                        "level": "expert"
+                                }
+                        ]
+                }
+        ],
+        "projects": [
+                {
+                        "slug": "persional-website",
+                        "category": "main",
+                        "name": {
+                                "zh": "",
+                                "en": "Persional Website"
+                        },
+                        "summary": {
+                                "zh": "",
+                                "en": "This is my personal website. To show my basic information, articles and projects."
+                        },
+                        "body": {
+                                "zh": "",
+                                "en": ""
+                        },
+                        "time": "2024-03",
+                        "cover": "assets/img/PersionalWebsite.png",
+                        "alt": {
+                                "zh": "",
+                                "en": "Persional Website"
+                        },
+                        "tags": [
+                                {
+                                        "zh": "HTML",
+                                        "en": "HTML"
+                                },
+                                {
+                                        "zh": "CSS",
+                                        "en": "CSS"
+                                },
+                                {
+                                        "zh": "JavaScript",
+                                        "en": "JavaScript"
+                                },
+                                {
+                                        "zh": "PHP",
+                                        "en": "PHP"
+                                },
+                                {
+                                        "zh": "MVC",
+                                        "en": "MVC"
+                                },
+                                {
+                                        "zh": "MySQL",
+                                        "en": "MySQL"
+                                }
+                        ],
+                        "url": ""
+                },
+                {
+                        "slug": "club-management-app",
+                        "category": "main",
+                        "name": {
+                                "zh": "",
+                                "en": "Club Management App"
+                        },
+                        "summary": {
+                                "zh": "这是一款正在被使用的手机应用程序。设计开发俱乐部管理系统的移动端应用，经过测试后部署在用户云服务器上。",
+                                "en": ""
+                        },
+                        "body": {
+                                "zh": "",
+                                "en": ""
+                        },
+                        "time": "2023-09",
+                        "cover": "assets/img/clubManagement.png",
+                        "alt": {
+                                "zh": "",
+                                "en": "Club Management App"
+                        },
+                        "tags": [
+                                {
+                                        "zh": "Android",
+                                        "en": "Android"
+                                },
+                                {
+                                        "zh": "IOS",
+                                        "en": "IOS"
+                                },
+                                {
+                                        "zh": "Java",
+                                        "en": "Java"
+                                },
+                                {
+                                        "zh": "PHP",
+                                        "en": "PHP"
+                                },
+                                {
+                                        "zh": "MySQL",
+                                        "en": "MySQL"
+                                }
+                        ],
+                        "url": ""
+                },
+                {
+                        "slug": "tank-war-android-game",
+                        "category": "main",
+                        "name": {
+                                "zh": "",
+                                "en": "Tank War Android Game"
+                        },
+                        "summary": {
+                                "zh": "",
+                                "en": "This is an Android mobile game based on libGDX framework - Tank War. Items, hostile tanks, enemy turrets, and maze terrain were introduced."
+                        },
+                        "body": {
+                                "zh": "",
+                                "en": ""
+                        },
+                        "time": "2022-07",
+                        "cover": "assets/img/TankWar.png",
+                        "alt": {
+                                "zh": "",
+                                "en": "Tank War Android Game"
+                        },
+                        "tags": [
+                                {
+                                        "zh": "Android",
+                                        "en": "Android"
+                                },
+                                {
+                                        "zh": "Game",
+                                        "en": "Game"
+                                },
+                                {
+                                        "zh": "libGDX",
+                                        "en": "libGDX"
+                                }
+                        ],
+                        "url": ""
+                },
+                {
+                        "slug": "python-code-checker",
+                        "category": "main",
+                        "name": {
+                                "zh": "",
+                                "en": "Python Code Checker"
+                        },
+                        "summary": {
+                                "zh": "",
+                                "en": "This is a Python Code Checker. Used when teachers assign Python exercises after class. Students will see the problems entered by the teacher. After the question is submitted, it will be automatically graded and the correct answer will be displayed."
+                        },
+                        "body": {
+                                "zh": "",
+                                "en": ""
+                        },
+                        "time": "2022-02",
+                        "cover": "assets/img/pythonCodeChecker.png",
+                        "alt": {
+                                "zh": "",
+                                "en": "Python Code Checker"
+                        },
+                        "tags": [
+                                {
+                                        "zh": "Java Swing",
+                                        "en": "Java Swing"
+                                },
+                                {
+                                        "zh": "JSON",
+                                        "en": "JSON"
+                                },
+                                {
+                                        "zh": "JDBC",
+                                        "en": "JDBC"
+                                },
+                                {
+                                        "zh": "MySQL",
+                                        "en": "MySQL"
+                                }
+                        ],
+                        "url": ""
+                },
+                {
+                        "slug": "maoxuan-notes",
+                        "category": "side",
+                        "name": {
+                                "zh": "毛选摘抄解析",
+                                "en": ""
+                        },
+                        "summary": {
+                                "zh": "毛选摘抄解析旨在深入研究和讲解毛泽东思想精华，提供历史背景、思想内容及其现实意义的全面解析。",
+                                "en": ""
+                        },
+                        "body": {
+                                "zh": "",
+                                "en": ""
+                        },
+                        "time": "2023-07",
+                        "cover": "assets/img/maoxuan.jpeg",
+                        "alt": {
+                                "zh": "毛选摘抄解析",
+                                "en": ""
+                        },
+                        "tags": [
+                                {
+                                        "zh": "文章",
+                                        "en": ""
+                                },
+                                {
+                                        "zh": "毛共",
+                                        "en": ""
+                                }
+                        ],
+                        "url": ""
+                },
+                {
+                        "slug": "china-history-periods",
+                        "category": "hobby",
+                        "name": {
+                                "zh": "中国历史阶段分割",
+                                "en": ""
+                        },
+                        "summary": {
+                                "zh": "中国历史阶段分割主要通过对中国全历史的生产力，生产关系和权利结构划分几个核心时期。并解释每个核心时期的主要内容。",
+                                "en": ""
+                        },
+                        "body": {
+                                "zh": "",
+                                "en": ""
+                        },
+                        "time": "2023-07",
+                        "cover": "assets/img/zhongguo.jpeg",
+                        "alt": {
+                                "zh": "中国历史阶段分割",
+                                "en": ""
+                        },
+                        "tags": [
+                                {
+                                        "zh": "历史",
+                                        "en": ""
+                                },
+                                {
+                                        "zh": "生产",
+                                        "en": ""
+                                },
+                                {
+                                        "zh": "权利",
+                                        "en": ""
+                                }
+                        ],
+                        "url": ""
+                },
+                {
+                        "slug": "nunchaku-training",
+                        "category": "other",
+                        "name": {
+                                "zh": "双节棍训练",
+                                "en": ""
+                        },
+                        "summary": {
+                                "zh": "双节棍训练旨在通过系统化教学提升双节棍使用技巧，包括基础操作、进阶组合及实战应用，适合各级别爱好者。",
+                                "en": ""
+                        },
+                        "body": {
+                                "zh": "",
+                                "en": ""
+                        },
+                        "time": "2021-06",
+                        "cover": "assets/img/shuangjiegun.jpg",
+                        "alt": {
+                                "zh": "双节棍训练",
+                                "en": ""
+                        },
+                        "tags": [
+                                {
+                                        "zh": "双节棍",
+                                        "en": ""
+                                },
+                                {
+                                        "zh": "武术",
+                                        "en": ""
+                                },
+                                {
+                                        "zh": "训练",
+                                        "en": ""
+                                }
+                        ],
+                        "url": ""
+                },
+                {
+                        "slug": "meeting-timer",
+                        "category": "main",
+                        "name": {
+                                "zh": "",
+                                "en": "Meeting Timer"
+                        },
+                        "summary": {
+                                "zh": "",
+                                "en": "This is a meeting timer tool designed to schedule and monitor different segments of a meeting. It features functions to add, edit, and delete subtasks, along with options to import and export meetings."
+                        },
+                        "body": {
+                                "zh": "",
+                                "en": ""
+                        },
+                        "time": "2020-07",
+                        "cover": "assets/img/MeetingTimer.png",
+                        "alt": {
+                                "zh": "",
+                                "en": "Meeting Timer"
+                        },
+                        "tags": [
+                                {
+                                        "zh": "Java Swing",
+                                        "en": "Java Swing"
+                                },
+                                {
+                                        "zh": "PC Software",
+                                        "en": "PC Software"
+                                }
+                        ],
+                        "url": ""
+                }
+        ],
         "posts": [],
-
         "userName_en": "Xin Shang",
         "userName_zh": "尚鑫",
         "userRole_en": "Programmer & Developer",
         "userRole_zh": "程序员 & 开发者",
-        
         "facebookURL": "https://www.facebook.com/",
         "douyinURL": "https://www.douyin.com/",
         "bilibiliURL": "https://www.bilibili.com/",
-
         "homeTitle_en": "Welcome to Xin Shang's Personal Website",
         "homeTitle_zh": "欢迎来到尚鑫的个人网站",
         "homeSubtitle_en": "I am a Programmer & Project Developer",
         "homeSubtitle_zh": "我是一名程序员 & 项目开发者",
         "homeDescription_en": "I'm a programmer and project developer passionate about creating innovative and impactful solutions. Explore my work and let's connect!",
         "homeDescription_zh": "我是一名对创造创新和有影响力的解决方案充满热情的程序员和项目开发者。探索我的作品并建立联系！",
-
         "views": 14,
-        "projects": 6,
         "articles": 8,
-
         "activityList": [
                 {
                         "activityId": 1,
@@ -102,10 +703,8 @@
                         ]
                 }
         ],
-
         "introduceDescription_en": "I'm Shang Xin, a graduate from the University of South Australia with a Bachelor's in Information Technology, specializing in Mobile Application Development. Passionate about crafting innovative mobile solutions.",
         "introduceDescription_zh": "我是尚鑫，毕业于南澳大学，获得信息技术学士学位，专注于移动应用开发。对创造创新的移动解决方案充满热情。",
-        
         "educationList": [
                 {
                         "educationName": "University of South Australia",
@@ -149,10 +748,10 @@
                                         "skillLevel": "熟练"
                                 }
                         ]
-                }, 
+                },
                 {
                         "skillTitle": "编程语言",
-                        "skillItemList":[
+                        "skillItemList": [
                                 {
                                         "skillName": "C++",
                                         "skillLevel": "熟练"
@@ -377,7 +976,6 @@
                         ]
                 }
         ],
-        
         "blogList": [
                 {
                         "blogId": 1,
@@ -398,12 +996,9 @@
                         ]
                 }
         ],
-
         "contactEmail": "shangxin1227@gmail.com",
-
         "githubURL": "https://github.com/xin-shang",
         "stackOverflowURL": "https://stackoverflow.com/users/20149582/xin-shang",
         "linkedInURL": "https://www.linkedin.com/in/xin-shang-5b5b40237/",
-
         "copyright": "尚鑫 (XinShang). All right reserved"
 }

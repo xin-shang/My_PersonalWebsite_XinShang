@@ -65,32 +65,48 @@ window.addEventListener('scroll', blurHeader);
 
 /**
  * 内容 - 技能 - 滑动框
-*/ 
-let swiperTestimonial = new Swiper(".skills__silderBox", {
-        spaceBetween: 24,
-        loop: true,
-        grabCursor: true,
+ * 等技能卡片插入完成后再创建，避免在空列表上结束初始化。
+*/
+let swiperTestimonial;
 
-        pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-        },
-
-        breakpoints: {
-                136: {
-                        slidesPerView: 1,
-                        spaceBetween: 40,
-                },
-                562: {
-                        slidesPerView: 2,
-                        spaceBetween: 40,
-                },
-                1020: {
-                        slidesPerView: 3,
-                        spaceBetween: 40,
-                },
+function initializeSkillsSwiper() {
+        const skillCards = document.querySelectorAll('#skills_boxList .skills__item-box');
+        if (!skillCards.length || swiperTestimonial) {
+                return;
         }
-});
+
+        swiperTestimonial = new Swiper(".skills__silderBox", {
+                spaceBetween: 24,
+                loop: true,
+                grabCursor: true,
+
+                pagination: {
+                        el: ".swiper-pagination",
+                        clickable: true,
+                },
+
+                breakpoints: {
+                        136: {
+                                slidesPerView: 1,
+                                spaceBetween: 40,
+                        },
+                        562: {
+                                slidesPerView: 2,
+                                spaceBetween: 40,
+                        },
+                        1020: {
+                                slidesPerView: 3,
+                                spaceBetween: 40,
+                        },
+                }
+        });
+}
+
+document.addEventListener('dataLoaded', initializeSkillsSwiper);
+
+if (window.isDataLoaded) {
+        initializeSkillsSwiper();
+}
 
 
 /**

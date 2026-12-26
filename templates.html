@@ -1,26 +1,26 @@
 <!-- 内容组件 -->
 <template class="blog__box" id="blog_box">
-        <div class="blog__item" id="blog_item">
+        <div class="blog__item">
                 <div class="category_date">
                         <a href="" class="concent__category">
                                 <i class="angle_bracket left_one ri-arrow-left-wide-line"></i>
-                                <p class="category__name" id="category-name">
+                                <p class="category__name">
                                         <!-- category -->
                                 </p>
                                 <i class="angle_bracket right_one ri-arrow-right-wide-line"></i>
                         </a>
-                        <p class="concent__date" id="concent-date">
+                        <p class="concent__date">
                                 <!-- 01 01 2024 -->
                         </p>
                 </div>
-                <h3 class="concent__title" id="concent_title">
+                <h3 class="concent__title">
                         <!-- 标题要全显示：（以后可以可以考虑在上传端添加限制条件保证标题不会过长） -->
                 </h3>
-                <div class="concent__tag_list" id="concent-tag-list">
+                <div class="concent__tag_list">
                         <!-- <a href="#home" class="concent__tag_item">标签一</a> -->
                 </div>
                 <div class="concent__detail-button">
-                        <a href="" class="concent__detail" id="concent_detail" data-key="home_concent_detail" data-section="main">
+                        <a href="" class="concent__detail" data-key="home_concent_detail" data-section="main">
                                 Read Article
                         </a>
                         <i class="read_icon ri-arrow-right-line"></i>                        
@@ -38,7 +38,7 @@
 <!-- 内容组件 - 无内容 -->
 <template class="show__nothing" id="show_nothing">
         <div class="blog__item">
-                <p class="home__recent_nothing" id="home_recent-nothing" data-key="home_recent-nothing" data-section="main">
+                <p class="home__recent_nothing" data-key="home_recent-nothing" data-section="main">
                         Unfortunately, I haven't written anything this month.
                 </p>
         </div>
@@ -47,22 +47,22 @@
 
 <!-- 教育组件 -->
 <template class="education__box" id="education_box">
-        <div class="education item education__item" id="education_item">
+        <div class="education item education__item">
                 <div class="name__location">
-                        <p class="university e-name" id="university-name">
+                        <p class="university e-name">
                                 <!-- University of South Australia -->
                         </p>
-                        <p class="university e-location" id="university-location">
+                        <p class="university e-location">
                                 <!-- Adelaide, AU -->
                         </p>
                 </div>
-                <h3 class="university major" id="university_major">
+                <h3 class="university major">
                         <!-- Bachelor of Information Technology -->
                 </h3>
-                <p class="university__major-branch" id="university_major-branch">
+                <p class="university__major-branch">
                         <!-- Mobile Application Development -->
                 </p>
-                <p class="e-date" id="university-date">
+                <p class="e-date">
                         <!-- 09 2020 - 07 2023 -->
                 </p>
         </div>
@@ -70,23 +70,23 @@
 
 <!-- 工作组件 -->
 <template class="job__box" id="job_box">
-        <div class="job item job__item" id="job_item">
+        <div class="job item job__item">
                 <div class="name__location">
-                        <p class="company e-name" id="company-name">
+                        <p class="company e-name">
                                 <!-- UNISA Wing Chun KunFu Club -->
                         </p>
-                        <p class="company e-location" id="company-location">
+                        <p class="company e-location">
                                 <!-- Adelaide, AU -->
                         </p>
                 </div>
-                <h3 class="position major" id="company-project-name">
+                <h3 class="position major">
                         <!-- Club Management Mobile Application Developer -->
                 </h3>
-                <p class="job__content" id="company-project-detail">
+                <p class="job__content">
                         <!-- Led a three-person team to completely design and develop the Android application of the club management system, 
                         and deployed it in the user's cloud server after testing. At present, the number of users reaches 100. -->
                 </p>
-                <p class="e-date" id="working-date">
+                <p class="e-date">
                         <!-- 07 2023 - 12 2023 -->
                 </p>
         </div>
@@ -94,12 +94,12 @@
 
 <!-- 技能组件 - 技能组 -->
 <template class="skills__box" id="skills_box">
-        <div class="skills__item-box swiper-slide" id="skills_item-box">
-                <h3 class="skills__title-name" id="skillGroup_name">
+        <div class="skills__item-box swiper-slide">
+                <h3 class="skills__title-name">
                         <!-- 管理部署 -->
                 </h3>
         
-                <div class="skills__detailList" id="skills_detailList">
+                <div class="skills__detailList">
                         <!-- <template> skill__detail-box -->
                 </div>
         </div>
@@ -107,13 +107,13 @@
 
 <!-- 单体技能组件 -->
 <template class="skill__detail-box" id="skill-detail-box">
-        <div class="skills__detail-item" id="skills-detail-item">
+        <div class="skills__detail-item">
                 <i class="skills_item-icon ri-verified-badge-line"></i>
                 <div>
-                        <h3 class="skills__name" id="skills-name">
+                        <h3 class="skills__name">
                                 <!-- Git -->
                         </h3>
-                        <span class="skills__level" id="skills-level">
+                        <span class="skills__level">
                                 <!-- Basic -->
                         </span>
                 </div>
@@ -141,26 +141,26 @@
 
 <!--  -->
 <template class="project__box" id="project_box">
-        <div class="project__card mix" id="project-card"> <!-- mix other mix 后面是用来锚定选择器的 到时候要依次插入 -->
+        <div class="project__card mix"> <!-- mix other mix 后面是用来锚定选择器的 到时候要依次插入 -->
                 <a href="" class="project__click">
                         <div class="project__name_time">
-                                <p class="project__name" id="project-name">
+                                <p class="project__name">
                                         <!-- Android Application Score -->
                                 </p>
-                                <p class="project__time" id="project-time">
+                                <p class="project__time">
                                         <!-- 07 2023 -->
                                 </p>
                         </div>
                         <article class="project__ae">
                                 
-                                <img src="" alt="project image" class="project__img" id="project-img">
+                                <img src="" alt="project image" class="project__img">
                                 
                                 <div class="project__modal">
-                                        <p class="project__detail" id="project-detail"> <!-- 文章描述前一段 -->
+                                        <p class="project__detail"> <!-- 文章描述前一段 -->
                                                 <!-- DataSphere 是一个创新的数据可视化平台，旨在通过直观的图形和实时分析工具，使企业能够深入理解其庞大的数据集。
                                                 DataSphere 的目标是简化数据分析流程，为各行各业的专业人士提供一个易于使用、功能强大的数据探索环境。 -->
                                         </p>
-                                        <div class="concent__tag_list project__tag_list" id="project_tag-list">
+                                        <div class="concent__tag_list project__tag_list">
                                                 <!-- <a href="#home" class="concent__tag_item project__tag">标签一</a> -->
                                         </div>
                                 </div>

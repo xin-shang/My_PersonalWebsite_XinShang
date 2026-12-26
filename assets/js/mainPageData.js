@@ -84,11 +84,11 @@ async function introduceContent(data) {
                 const educationItem = document.getElementById('education_content-list')
                                                 .querySelector(`#education_item-${index}`);
 
-                updateItem_local(educationItem, '#university-name', textOf(item.org, lang));
-                updateItem_local(educationItem, '#university-location', textOf(item.location, lang));
-                updateItem_local(educationItem, '#university_major', textOf(item.title, lang));
-                updateItem_local(educationItem, '#university_major-branch', textOf(item.detail, lang));
-                updateItem_local(educationItem, '#university-date', `${item.start} - ${item.end}`);
+                updateItem_local(educationItem, '.university.e-name', textOf(item.org, lang));
+                updateItem_local(educationItem, '.university.e-location', textOf(item.location, lang));
+                updateItem_local(educationItem, '.university.major', textOf(item.title, lang));
+                updateItem_local(educationItem, '.university__major-branch', textOf(item.detail, lang));
+                updateItem_local(educationItem, '.e-date', `${item.start} - ${item.end}`);
         }
 
         for (const [index, item] of jobList.entries()) {
@@ -97,11 +97,11 @@ async function introduceContent(data) {
                 const jobItem = document.getElementById('job_content-list')
                                                 .querySelector(`#job_item-${index}`);
 
-                updateItem_local(jobItem, '#company-name', textOf(item.org, lang));
-                updateItem_local(jobItem, '#company-location', textOf(item.location, lang));
-                updateItem_local(jobItem, '#company-project-name', textOf(item.title, lang));
-                updateItem_local(jobItem, '#company-project-detail', textOf(item.detail, lang));
-                updateItem_local(jobItem, '#working-date', `${item.start} - ${item.end}`);
+                updateItem_local(jobItem, '.company.e-name', textOf(item.org, lang));
+                updateItem_local(jobItem, '.company.e-location', textOf(item.location, lang));
+                updateItem_local(jobItem, '.position.major', textOf(item.title, lang));
+                updateItem_local(jobItem, '.job__content', textOf(item.detail, lang));
+                updateItem_local(jobItem, '.e-date', `${item.start} - ${item.end}`);
         }
 }
 
@@ -113,22 +113,22 @@ async function skillsContent(data) {
         const skillGroups = data.skillGroups || [];
 
         for (const [index, group] of skillGroups.entries()) {
-                await addTemplate('#skills_box', 'skills_boxList', '.skills__item-box', 'skills_item-box', index);
+                await addTemplate('#skills_box', 'skills_boxList', '.skills__item-box');
 
                 const skillGroupItem = document.getElementById('skills_boxList')
-                                                .querySelector(`#skills_item-box-${index}`);
+                                                .querySelectorAll('.skills__item-box')[index];
 
-                updateItem_local(skillGroupItem, '#skillGroup_name', textOf(group.title, lang));
+                updateItem_local(skillGroupItem, '.skills__title-name', textOf(group.title, lang));
 
                 const skillGroupSkillList = skillGroupItem.querySelector('.skills__detailList');
 
                 for (const [itemIndex, item] of (group.items || []).entries()) {
-                        await addTemplateListValue('#skill-detail-box', skillGroupSkillList, '.skills__detail-item', 'skill-detail-item', itemIndex);
+                        await addTemplateListValue('#skill-detail-box', skillGroupSkillList, '.skills__detail-item');
 
-                        const singleSkill = skillGroupItem.querySelector(`#skill-detail-item-${itemIndex}`);
+                        const singleSkill = skillGroupSkillList.querySelectorAll('.skills__detail-item')[itemIndex];
 
-                        updateItem_local(singleSkill, '#skills-name', textOf(item.name, lang));
-                        updateItem_local(singleSkill, '#skills-level', item.level);
+                        updateItem_local(singleSkill, '.skills__name', textOf(item.name, lang));
+                        updateItem_local(singleSkill, '.skills__level', item.level);
                 }
         }
 }
@@ -149,15 +149,15 @@ async function projectsContent(data) {
 
                         projectItem.classList.add(item.category);
 
-                        updateItem_local(projectItem, '#project-name', textOf(item.name, lang));
-                        updateItem_local(projectItem, '#project-time', item.time);
-                        updateItem_local(projectItem, '#project-detail', textOf(item.summary, lang));
+                        updateItem_local(projectItem, '.project__name', textOf(item.name, lang));
+                        updateItem_local(projectItem, '.project__time', item.time);
+                        updateItem_local(projectItem, '.project__detail', textOf(item.summary, lang));
 
-                        const image = projectItem.querySelector('#project-img');
+                        const image = projectItem.querySelector('.project__img');
                         image.src = item.cover;
                         image.alt = textOf(item.alt, lang) || textOf(item.name, lang);
 
-                        const tagList = projectItem.querySelector('#project_tag-list');
+                        const tagList = projectItem.querySelector('.project__tag_list');
                         (item.tags || []).forEach((tag) => {
                                 updateTagList('#', 'concent__tag_item', tagText(tag, lang), tagList);
                         });
@@ -182,11 +182,11 @@ async function blogContent(data) {
                 const blogItem = document.getElementById('blogs_list')
                                                 .querySelector(`#blog_item-${index}`);
 
-                updateItem_local(blogItem, '#category-name', item.category);
-                updateItem_local(blogItem, '#concent-date', item.date);
-                updateItem_local(blogItem, '#concent_title', textOf(item.title, lang));
+                updateItem_local(blogItem, '.category__name', item.category);
+                updateItem_local(blogItem, '.concent__date', item.date);
+                updateItem_local(blogItem, '.concent__title', textOf(item.title, lang));
 
-                const tagList = blogItem.querySelector('#concent-tag-list');
+                const tagList = blogItem.querySelector('.concent__tag_list');
                 (item.tags || []).forEach((tag) => {
                         updateTagList('#', 'concent__tag_item', tagText(tag, lang), tagList);
                 });
@@ -223,6 +223,12 @@ async function getTemplate(templateId) {
         return html.querySelector(templateId);
 }
 
+function clearCloneIds(clone) {
+        clone.querySelectorAll('[id]').forEach((element) => {
+                element.removeAttribute('id');
+        });
+}
+
 async function addTemplate(templateId, contentListId, itemClass, itemId, index) {
         const template = await getTemplate(templateId);
         const contentList = document.getElementById(contentListId);
@@ -231,8 +237,9 @@ async function addTemplate(templateId, contentListId, itemClass, itemId, index) 
         }
 
         const clone = document.importNode(template.content, true);
-        const targetItem = clone.querySelector(itemClass);
-        if (targetItem) {
+        clearCloneIds(clone);
+        const targetItem = itemClass ? clone.querySelector(itemClass) : null;
+        if (targetItem && itemId != null && index != null) {
                 targetItem.id = `${itemId}-${index}`;
         }
 
@@ -246,8 +253,9 @@ async function addTemplateListValue(templateId, contentList, itemClass, itemId, 
         }
 
         const clone = document.importNode(template.content, true);
-        const targetItem = clone.querySelector(itemClass);
-        if (targetItem) {
+        clearCloneIds(clone);
+        const targetItem = itemClass ? clone.querySelector(itemClass) : null;
+        if (targetItem && itemId != null && index != null) {
                 targetItem.id = `${itemId}-${index}`;
         }
 

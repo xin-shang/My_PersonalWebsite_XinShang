@@ -536,8 +536,8 @@ input[type="search"]::-webkit-search-cancel-button {
 
 /* 主页 - 数据 - 链接 - 块 */
 .home__data-box {
-        width: 3rem;
-        height: 3rem;
+        width: 3.5rem;
+        height: 3.25rem;
         display: grid;
         justify-items: center;
         row-gap: .25rem;
@@ -553,6 +553,9 @@ input[type="search"]::-webkit-search-cancel-button {
 .home__data-prompt {
         font-size: var(--smaller-font-size);
         font-weight: var(--font-medium);
+        text-align: center;
+        white-space: nowrap;
+        line-height: 1.15;
         transition: transform .4s;
 }
 

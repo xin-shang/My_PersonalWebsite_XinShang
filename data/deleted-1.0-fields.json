@@ -1,0 +1,144 @@
+{
+        "note": "SCRUM-24：2.0 内容模型定义，以及 1.0 字段去留。页面在 SCRUM-27 之前仍读取下方 1.0 键。列表内容在 SCRUM-25 迁入。旧键在 SCRUM-26 删除。",
+        "resources": {
+                "profile": {
+                        "name": "zh / en",
+                        "role": "zh / en",
+                        "homeTitle": "zh / en。3.4 未单列，为保留 1.0 首页标题原文而增补",
+                        "homeSubtitle": "zh / en。3.4 未单列，为保留 1.0 首页副标题原文而增补",
+                        "summary": "zh / en。对应 1.0 首页简介 homeDescription",
+                        "introduce": "zh / en。3.4 未单列，为保留 1.0 简介区原文而增补",
+                        "avatar": "相对路径",
+                        "cv": "相对路径，可为空",
+                        "email": "字符串",
+                        "copyright": "zh / en",
+                        "links": {
+                                "github": "完整 URL 或空",
+                                "stackOverflow": "完整 URL 或空",
+                                "linkedIn": "完整 URL 或空"
+                        }
+                },
+                "experiences": [
+                        {
+                                "id": "字符串",
+                                "type": "education 或 work",
+                                "org": "zh / en",
+                                "location": "zh / en",
+                                "title": "zh / en",
+                                "detail": "zh / en",
+                                "start": "可排序日期，如 2020-09",
+                                "end": "可排序日期，如 2023-07"
+                        }
+                ],
+                "skillGroups": [
+                        {
+                                "id": "字符串",
+                                "title": "zh / en",
+                                "items": [
+                                        {
+                                                "name": "zh / en。缺译文先留空字符串，不编造",
+                                                "level": "basic | proficient | expert"
+                                        }
+                                ]
+                        }
+                ],
+                "projects": [
+                        {
+                                "slug": "稳定短名",
+                                "category": "main | side | hobby | other",
+                                "name": "zh / en。缺译文先留空字符串，不编造",
+                                "summary": "zh / en。缺译文先留空字符串，不编造",
+                                "body": "zh / en。缺译文先留空字符串，不编造",
+                                "time": "可排序日期，如 2024-03",
+                                "cover": "相对路径",
+                                "alt": "zh / en",
+                                "tags": [
+                                        {
+                                                "zh": "标签",
+                                                "en": "tag"
+                                        }
+                                ],
+                                "url": "站外地址，可为空"
+                        }
+                ],
+                "posts": [
+                        {
+                                "slug": "稳定短名",
+                                "category": "字符串",
+                                "date": "可排序日期，如 2023-01-24",
+                                "title": "zh / en。缺译文先留空字符串，不编造",
+                                "summary": "zh / en。缺译文先留空字符串，不编造",
+                                "body": "zh / en。缺译文先留空字符串，不编造",
+                                "tags": [
+                                        {
+                                                "zh": "标签",
+                                                "en": "tag"
+                                        }
+                                ]
+                        }
+                ]
+        },
+        "skillLevelMap": {
+                "基础": "basic",
+                "熟练": "proficient",
+                "精通": "expert"
+        },
+        "deleted": [
+                "views",
+                "projects",
+                "articles",
+                "activityList",
+                "facebookURL",
+                "douyinURL",
+                "bilibiliURL"
+        ],
+        "replaced": {
+                "userName_zh / userName_en": "profile.name",
+                "userRole_zh / userRole_en": "profile.role",
+                "homeTitle_zh / homeTitle_en": "profile.homeTitle",
+                "homeSubtitle_zh / homeSubtitle_en": "profile.homeSubtitle",
+                "homeDescription_zh / homeDescription_en": "profile.summary",
+                "introduceDescription_zh / introduceDescription_en": "profile.introduce",
+                "contactEmail": "profile.email",
+                "copyright": "profile.copyright",
+                "githubURL": "profile.links.github",
+                "stackOverflowURL": "profile.links.stackOverflow",
+                "linkedInURL": "profile.links.linkedIn",
+                "educationList": "experiences，type 为 education",
+                "jobList": "experiences，type 为 work",
+                "skillList": "skillGroups",
+                "projectList": "projects",
+                "blogList": "posts。activityList 不再单独保留，近期内容以后从 posts 取"
+        },
+        "keptUntilLaterTasks": [
+                "userName_en",
+                "userName_zh",
+                "userRole_en",
+                "userRole_zh",
+                "facebookURL",
+                "douyinURL",
+                "bilibiliURL",
+                "homeTitle_en",
+                "homeTitle_zh",
+                "homeSubtitle_en",
+                "homeSubtitle_zh",
+                "homeDescription_en",
+                "homeDescription_zh",
+                "views",
+                "projects",
+                "articles",
+                "activityList",
+                "introduceDescription_en",
+                "introduceDescription_zh",
+                "educationList",
+                "jobList",
+                "skillList",
+                "projectList",
+                "blogList",
+                "contactEmail",
+                "githubURL",
+                "stackOverflowURL",
+                "linkedInURL",
+                "copyright"
+        ]
+}

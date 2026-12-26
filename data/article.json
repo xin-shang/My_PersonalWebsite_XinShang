@@ -1,4 +1,47 @@
 {
+        "profile": {
+                "name": {
+                        "zh": "尚鑫",
+                        "en": "Xin Shang"
+                },
+                "role": {
+                        "zh": "程序员 & 开发者",
+                        "en": "Programmer & Developer"
+                },
+                "homeTitle": {
+                        "zh": "欢迎来到尚鑫的个人网站",
+                        "en": "Welcome to Xin Shang's Personal Website"
+                },
+                "homeSubtitle": {
+                        "zh": "我是一名程序员 & 项目开发者",
+                        "en": "I am a Programmer & Project Developer"
+                },
+                "summary": {
+                        "zh": "我是一名对创造创新和有影响力的解决方案充满热情的程序员和项目开发者。探索我的作品并建立联系！",
+                        "en": "I'm a programmer and project developer passionate about creating innovative and impactful solutions. Explore my work and let's connect!"
+                },
+                "introduce": {
+                        "zh": "我是尚鑫，毕业于南澳大学，获得信息技术学士学位，专注于移动应用开发。对创造创新的移动解决方案充满热情。",
+                        "en": "I'm Shang Xin, a graduate from the University of South Australia with a Bachelor's in Information Technology, specializing in Mobile Application Development. Passionate about crafting innovative mobile solutions."
+                },
+                "avatar": "assets/img/about.png",
+                "cv": "",
+                "email": "shangxin1227@gmail.com",
+                "copyright": {
+                        "zh": "尚鑫 (XinShang). All right reserved",
+                        "en": "尚鑫 (XinShang). All right reserved"
+                },
+                "links": {
+                        "github": "https://github.com/xin-shang",
+                        "stackOverflow": "https://stackoverflow.com/users/20149582/xin-shang",
+                        "linkedIn": "https://www.linkedin.com/in/xin-shang-5b5b40237/"
+                }
+        },
+        "experiences": [],
+        "skillGroups": [],
+        "projects": [],
+        "posts": [],
+
         "userName_en": "Xin Shang",
         "userName_zh": "尚鑫",
         "userRole_en": "Programmer & Developer",

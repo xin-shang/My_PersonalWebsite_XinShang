@@ -1,5 +1,19 @@
 {
         "note": "SCRUM-24：2.0 内容模型定义，以及 1.0 字段去留。页面在 SCRUM-27 之前仍读取下方 1.0 键。列表内容在 SCRUM-25 迁入。旧键在 SCRUM-26 删除。",
+        "scrum27Check": {
+                "issue": "SCRUM-27",
+                "status": "本 Task（SCRUM-24）不修改，留到 SCRUM-27 确认后统一修改并验证",
+                "problem": "data/article.json 里 projects 键冲突。文件前部写了 2.0 资源 \"projects\": []，后部仍保留 1.0 手填数量 \"projects\": 6。JSON 解析后只留下数字 6，2.0 的项目列表被覆盖。",
+                "whyNotFixedNow": "当前页面脚本 mainPageData.js 用 data.projects 显示首页项目量。若现在把 projects 改成数组，首页数字会坏；若删掉 1.0 的 projects: 6，也要同时改 JS。SCRUM-24 约定不改 JS。",
+                "related": "1.0 的 articles: 8 不和 2.0 冲突，因为 2.0 文章资源名是 posts。首页文章量仍读 data.articles，留给后续任务。",
+                "whenScrum27": [
+                        "确认 article.json 顶层 projects 必须是项目数组，不能再是手填数字",
+                        "页面项目量改为 projects.length，文章量改为 posts.length",
+                        "页面改为读取 profile、experiences、skillGroups、projects、posts",
+                        "去掉 sessionStorage 中转，JSON 只读取一次",
+                        "改完后统一验证：解析后 projects 为数组；首页项目量等于数组长度；旧键不再被页面读取"
+                ]
+        },
         "resources": {
                 "profile": {
                         "name": "zh / en",

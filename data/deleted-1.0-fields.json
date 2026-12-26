@@ -1,5 +1,5 @@
 {
-        "note": "SCRUM-24 定义 2.0 内容模型。SCRUM-25 已把 8 条项目、1 条教育、1 条工作、5 组技能迁入新结构，保留原文，不编造译文。页面在 SCRUM-27 之前仍读取 1.0 键。其余旧键在 SCRUM-26 删除。",
+        "note": "SCRUM-24 定义 2.0 内容模型。SCRUM-25 已迁入经历、技能和项目。SCRUM-26 已删除 views、手填 articles、activityList，以及未使用的 facebookURL、douyinURL、bilibiliURL。1.0 手填 projects: 6 已在 SCRUM-25 提前删除。页面在 SCRUM-27 之前仍读取其余 1.0 键。",
         "scrum25Migration": {
                 "experiences": 2,
                 "skillGroups": 5,
@@ -8,17 +8,23 @@
                 "missingTranslation": "缺的语言留空字符串。技术名词中英写同一原文。",
                 "removedEarly": "为让 projects 数组能被解析保留，已提前删除 1.0 手填数量 projects: 6。该项原属 SCRUM-26。"
         },
+        "scrum26Deletion": {
+                "removed": ["views", "articles", "activityList", "facebookURL", "douyinURL", "bilibiliURL"],
+                "alreadyRemovedInScrum25": ["projects 手填数量 6"],
+                "keptForCurrentPage": "userName_*、homeTitle_*、educationList、skillList、projectList、blogList 等仍留给当前页面读取"
+        },
         "scrum27Check": {
                 "issue": "SCRUM-27",
-                "status": "SCRUM-25 已让 projects 成为 8 条项目数组。页面脚本仍把 data.projects 当作首页项目量，需在 SCRUM-27 改读 projects.length 并统一验证",
-                "problem": "assets/js/mainPageData.js 仍执行 updateItem('home-project-num', data.projects)。projects 现在是数组，首页项目量会显示异常。",
-                "related": "1.0 的 articles: 8 仍保留。首页文章量继续读 data.articles，留给 SCRUM-27。",
+                "status": "SCRUM-26 已删除 views、articles、activityList。页面脚本仍读这些旧键，需在 SCRUM-27 改读新结构并统一验证",
+                "problem": "mainPageData.js 仍写 home-view-num / home-article-num，并把 data.activityList 写入 sessionStorage。main.js 仍从 sessionStorage 画近期列表。projects 已是数组，首页项目量仍会显示异常。",
+                "related": "posts 仍为空数组。近期内容以后从 posts 取，不恢复 activityList。",
                 "whenScrum27": [
                         "确认 article.json 顶层 projects 是项目数组，不是手填数字",
-                        "页面项目量改为 projects.length，文章量改为 posts.length",
+                        "页面不再读取 views、articles、activityList",
+                        "页面项目量改为 projects.length，文章量改为 posts.length，不展示浏览量",
                         "页面改为读取 profile、experiences、skillGroups、projects、posts",
                         "去掉 sessionStorage 中转，JSON 只读取一次",
-                        "改完后统一验证：首页项目量为 8；首页文章量等于 posts 长度；旧键不再被页面读取"
+                        "改完后统一验证：首页没有浏览量；项目量为 8；近期列表不依赖 activityList；旧键不再被页面读取"
                 ]
         },
         "resources": {
@@ -136,18 +142,12 @@
                 "userName_zh",
                 "userRole_en",
                 "userRole_zh",
-                "facebookURL",
-                "douyinURL",
-                "bilibiliURL",
                 "homeTitle_en",
                 "homeTitle_zh",
                 "homeSubtitle_en",
                 "homeSubtitle_zh",
                 "homeDescription_en",
                 "homeDescription_zh",
-                "views",
-                "articles",
-                "activityList",
                 "introduceDescription_en",
                 "introduceDescription_zh",
                 "educationList",

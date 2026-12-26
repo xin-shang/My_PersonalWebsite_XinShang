@@ -652,57 +652,12 @@
         "userName_zh": "尚鑫",
         "userRole_en": "Programmer & Developer",
         "userRole_zh": "程序员 & 开发者",
-        "facebookURL": "https://www.facebook.com/",
-        "douyinURL": "https://www.douyin.com/",
-        "bilibiliURL": "https://www.bilibili.com/",
         "homeTitle_en": "Welcome to Xin Shang's Personal Website",
         "homeTitle_zh": "欢迎来到尚鑫的个人网站",
         "homeSubtitle_en": "I am a Programmer & Project Developer",
         "homeSubtitle_zh": "我是一名程序员 & 项目开发者",
         "homeDescription_en": "I'm a programmer and project developer passionate about creating innovative and impactful solutions. Explore my work and let's connect!",
         "homeDescription_zh": "我是一名对创造创新和有影响力的解决方案充满热情的程序员和项目开发者。探索我的作品并建立联系！",
-        "views": 14,
-        "articles": 8,
-        "activityList": [
-                {
-                        "activityId": 1,
-                        "activityCategory": "IT",
-                        "activityCreateDate": "2023 01 24",
-                        "activityTitle": "随着信息技术新时代的到来，程序员的自我修养应该向哪个方向发展",
-                        "activityTagList": [
-                                "个人发展",
-                                "系统架构",
-                                "数据结构",
-                                "算法",
-                                "人工智能",
-                                "需求挖掘"
-                        ]
-                },
-                {
-                        "activityId": 2,
-                        "activityCategory": "Android",
-                        "activityCreateDate": "2023 01 24",
-                        "activityTitle": "使用 React 模拟网站",
-                        "activityTagList": [
-                                "React",
-                                "Java",
-                                "SpringBoot",
-                                "MySQL"
-                        ]
-                },
-                {
-                        "activityId": 3,
-                        "activityCategory": "Linux",
-                        "activityCreateDate": "2023 01 24",
-                        "activityTitle": "标题要全显示：（以后可以可以考虑在上传端添加限制条件保证标题不会过长）",
-                        "activityTagList": [
-                                "ArchLinux",
-                                "Shell",
-                                "Sever",
-                                "C++"
-                        ]
-                }
-        ],
         "introduceDescription_en": "I'm Shang Xin, a graduate from the University of South Australia with a Bachelor's in Information Technology, specializing in Mobile Application Development. Passionate about crafting innovative mobile solutions.",
         "introduceDescription_zh": "我是尚鑫，毕业于南澳大学，获得信息技术学士学位，专注于移动应用开发。对创造创新的移动解决方案充满热情。",
         "educationList": [

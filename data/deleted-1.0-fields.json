@@ -15,9 +15,10 @@
         },
         "scrum27Check": {
                 "issue": "SCRUM-27",
-                "status": "SCRUM-26 已删除 views、articles、activityList。页面脚本仍读这些旧键，需在 SCRUM-27 改读新结构并统一验证",
-                "problem": "mainPageData.js 仍写 home-view-num / home-article-num，并把 data.activityList 写入 sessionStorage。main.js 仍从 sessionStorage 画近期列表。projects 已是数组，首页项目量仍会显示异常。",
-                "related": "posts 仍为空数组。近期内容以后从 posts 取，不恢复 activityList。",
+                "status": "页面已改为一次读取 JSON，并改读 profile、experiences、skillGroups、projects、posts。sessionStorage 中转已去掉。",
+                "problem": "posts 仍为空数组，所以首页文章量为 0，近期列表和博客列表显示空状态。文章迁入不在 S1 范围。",
+                "related": "技能等级目前直接显示 basic / proficient / expert。显示文字进语言文件留给后续国际化任务。模板仍多次请求，留给 SCRUM-28。技能轮播仍在空列表上初始化，留给 S2。",
+                "selfTest": "本地打开首页：无浏览量；项目量 8；文章量 0；近期为空状态；刷新两次结果一致；sessionStorage 无 activityList；article.json 只请求 1 次。projects 已确认为 8 条数组。",
                 "whenScrum27": [
                         "确认 article.json 顶层 projects 是项目数组，不是手填数字",
                         "页面不再读取 views、articles、activityList",

@@ -1,100 +1,82 @@
-import{ fetchArticleData } from './fetchData.js';
+import { fetchArticleData } from './fetchData.js';
 
-// 函数用于更新语言文件
+function textOf(field, lang) {
+        if (field == null) {
+                return '';
+        }
+        if (typeof field === 'string') {
+                return field;
+        }
+        return field[lang] || field.zh || field.en || '';
+}
+
 function updateLanguageFiles(data) {
-        const mappings = {
-                userName_en: ["header", "user_name"],
-                userRole_en: ["header", "user_role"],
-                homeTitle_en: ["main", "home_title"],
-                homeSubtitle_en: ["main", "home_subtitle"],
-                homeDescription_en: ["main", "home_description"],
-                introduceDescription_en: ["main", "introduce_description"],
-
-                userName_zh: ["header", "user_name"],
-                userRole_zh: ["header", "user_role"],
-                homeTitle_zh: ["main", "home_title"],
-                homeSubtitle_zh: ["main", "home_subtitle"],
-                homeDescription_zh: ["main", "home_description"],
-                introduceDescription_zh: ["main", "introduce_description"],
-        };
-    
-        // 加载当前语言文件
-        const lang = document.documentElement.lang; // lang属性决定当前语言
+        const lang = document.documentElement.lang === 'zh' ? 'zh' : 'en';
+        const profile = data.profile || {};
 
         fetch(`assets/language/${lang}.json`)
                 .then(response => response.json())
                 .then(languageData => {
-
-                        // 遍历mappings，更新语言文件中的数据
-                        Object.keys(mappings).forEach(key => {
-                                const path = mappings[key];
-                                if (key.endsWith(`_${lang}`)) {
-                                        const [section, field] = path;
-                                        languageData[section][field] = data[key];
-                                }
-                        });
-
-                        // 
+                        languageData.header.user_name = textOf(profile.name, lang);
+                        languageData.header.user_role = textOf(profile.role, lang);
+                        languageData.main.home_title = textOf(profile.homeTitle, lang);
+                        languageData.main.home_subtitle = textOf(profile.homeSubtitle, lang);
+                        languageData.main.home_description = textOf(profile.summary, lang);
+                        languageData.main.introduce_description = textOf(profile.introduce, lang);
                         mappingPage(languageData);
-        });
+                });
 }
 
-// 
 function switchLanguage(lang) {
-        // 更新 document 的 lang 属性
         document.documentElement.lang = lang;
 
-        // 使用fetchArticleData函数获取article.json中的数据，然后更新语言文件
         fetchArticleData().then(articleData => {
-                updateLanguageFiles(articleData);
+                if (articleData) {
+                        updateLanguageFiles(articleData);
+                }
         });
 }
 
-// 
 function mappingPage(languageData) {
-
-        // 反映到页面上的示例
-        const currentMonthIndex = new Date().getMonth();        // 获取并更新当前月份
+        const currentMonthIndex = new Date().getMonth();
         const monthSpan = document.querySelector('.home__recent-month');
-        
+
         if (monthSpan) {
                 monthSpan.textContent = languageData.months[currentMonthIndex];
         }
 
-        // 因为使用了嵌套对象的方法
         document.querySelectorAll('[data-key]').forEach(el => {
-                const section = el.dataset.section; // 每个元素还有一个 data-section 属性
+                const section = el.dataset.section;
                 const key = el.getAttribute('data-key');
                 el.textContent = languageData[section][key];
         });
 }
-      
-// 当页面加载完成时设置默认语言
+
 document.addEventListener('DOMContentLoaded', () => {
-        switchLanguage('en'); // 或者根据用户偏好设置语言
+        switchLanguage('en');
         const langE = document.getElementById('english_btn');
         const langZ = document.getElementById('chinese_btn');
-        
-        langE.classList.add('active-select'); // 
-        document.getElementById('english_btn').disabled = true; // 禁用
 
-        if(langE) {
+        langE.classList.add('active-select');
+        document.getElementById('english_btn').disabled = true;
+
+        if (langE) {
                 langE.addEventListener('click', () => {
                         switchLanguage('en');
                         langE.classList.add('active-select');
                         langZ.classList.remove('active-select');
-                        document.getElementById('english_btn').disabled = true;         // 禁用
-                        document.getElementById('chinese_btn').disabled = false;        // 解禁
+                        document.getElementById('english_btn').disabled = true;
+                        document.getElementById('chinese_btn').disabled = false;
                 });
         }
-              
-        if(langZ) {
+
+        if (langZ) {
                 langZ.addEventListener('click', () => {
                         switchLanguage('zh');
                         langZ.classList.add('active-select');
                         langE.classList.remove('active-select');
-                        document.getElementById('chinese_btn').disabled = true;         // 禁用
-                        document.getElementById('english_btn').disabled = false;        // 解禁
+                        document.getElementById('chinese_btn').disabled = true;
+                        document.getElementById('english_btn').disabled = false;
                 });
         }
 });

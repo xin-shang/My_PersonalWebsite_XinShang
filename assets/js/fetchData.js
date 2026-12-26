@@ -1,27 +1,18 @@
 /**
- * 所有 JSON 数据的请求
+ * 所有 JSON 数据的请求。内容 JSON 只请求并解析一次。
 */
 
-// index.html 的 JSON 数据请求
+let articleDataPromise;
+
 export function fetchArticleData() {
-        return fetch('data/article.json')
-                .then(response => response.json())
-                .catch(error => console.error('Error:', error));
+        if (!articleDataPromise) {
+                articleDataPromise = fetch('data/article.json')
+                        .then(response => response.json())
+                        .catch(error => {
+                                articleDataPromise = undefined;
+                                console.error('Error:', error);
+                        });
+        }
+
+        return articleDataPromise;
 }
-
-// export async function fetchArticleData() {
-//         try {
-//             const response = await fetch('data/article.json');
-//             const data = await response.json();
-//             return data;
-//         } catch (error) {
-//             console.error('Error:', error);
-//         }
-// }
-
-// index.html 的 JSON 数据请求 （服务器）
-// export function fetchArticleData() {
-//         return fetch('http://localhost:8080/test.php')
-//                 .then(response => response.json())
-//                 .catch(error => console.error('Error:', error));
-// }

@@ -928,12 +928,11 @@ input[type="search"]::-webkit-search-cancel-button {
 /* ----------------------------------------------------------------------------------------------- */
 
 
-/* 模版 - 近期 - 循环滚动框 */
+/* 模版 - 近期 - 普通列表 */
 .home__item-scrollbox {
         width: 100%;
-        height: 18rem;
-        overflow: hidden;
-        /* position: relative; */
+        height: auto;
+        overflow: visible;
 }
 
 /* 模版 - 内容列 */
@@ -947,7 +946,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .blog__item {
         margin: 1rem;
         box-sizing: border-box;
-        height: 12rem;
+        height: auto;
 }
 
 /* 模版 - 留白 */

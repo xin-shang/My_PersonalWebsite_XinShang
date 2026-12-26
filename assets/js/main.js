@@ -220,4 +220,4 @@ scrollToTopButton.addEventListener('click', function(e) {
 
 
 
-// 近期列表改由 mainPageData.js 在 JSON 加载完成后渲染，不再读写 sessionStorage。
+// 近期列表改由 mainPageData.js 在 JSON 加载完成后渲染，不再读写 sessionStorage，也不再逐像素自动滚动。

@@ -28,6 +28,12 @@
                         "改完后统一验证：首页没有浏览量；项目量为 8；近期列表不依赖 activityList；旧键不再被页面读取"
                 ]
         },
+        "scrum31Check": {
+                "issue": "SCRUM-31",
+                "status": "近期列表已改成普通列表。容器不再固定高度和隐藏溢出。废弃的滚动留白模板已删除。",
+                "selfTest": "空 posts 时显示空状态，容器 overflow 为 visible。临时放入 6 篇文章后，近期只显示最新 5 篇且按日期从新到旧；1.5 秒后位置不变；刷新两次结果一致；sessionStorage 为空；templates.html 只请求 1 次。375px 宽度下 5 条仍可阅读。测试文章已从 article.json 撤回。",
+                "leftForLater": "标题仍是 Recent Activities，旁边仍显示月份。空状态文案仍写 this month。这两项留给 S6-1 / SCRUM-44。"
+        },
         "resources": {
                 "profile": {
                         "name": "zh / en",

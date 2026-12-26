@@ -1,4 +1,4 @@
-import { fetchArticleData } from './fetchData.js';
+import { fetchArticleData, fetchTemplates } from './fetchData.js';
 
 function currentLang() {
         return document.documentElement.lang === 'zh' ? 'zh' : 'en';
@@ -215,12 +215,20 @@ async function updateTagList(hrefName, tagClass, tagName, tagList) {
         tagList.appendChild(tagItem);
 }
 
+async function getTemplate(templateId) {
+        const html = await fetchTemplates();
+        if (!html) {
+                return null;
+        }
+        return html.querySelector(templateId);
+}
+
 async function addTemplate(templateId, contentListId, itemClass, itemId, index) {
-        const response = await fetch('templates.html');
-        const text = await response.text();
-        const html = new DOMParser().parseFromString(text, 'text/html');
-        const template = html.querySelector(templateId);
+        const template = await getTemplate(templateId);
         const contentList = document.getElementById(contentListId);
+        if (!template || !contentList) {
+                return;
+        }
 
         const clone = document.importNode(template.content, true);
         const targetItem = clone.querySelector(itemClass);
@@ -232,10 +240,10 @@ async function addTemplate(templateId, contentListId, itemClass, itemId, index) 
 }
 
 async function addTemplateListValue(templateId, contentList, itemClass, itemId, index) {
-        const response = await fetch('templates.html');
-        const text = await response.text();
-        const html = new DOMParser().parseFromString(text, 'text/html');
-        const template = html.querySelector(templateId);
+        const template = await getTemplate(templateId);
+        if (!template || !contentList) {
+                return;
+        }
 
         const clone = document.importNode(template.content, true);
         const targetItem = clone.querySelector(itemClass);
@@ -247,10 +255,11 @@ async function addTemplateListValue(templateId, contentList, itemClass, itemId, 
 }
 
 async function addShowNothing(contentList) {
-        const response = await fetch('templates.html');
-        const text = await response.text();
-        const html = new DOMParser().parseFromString(text, 'text/html');
-        const template = html.querySelector('#show_nothing');
+        const template = await getTemplate('#show_nothing');
+        if (!template) {
+                return;
+        }
+
         const clone = template.content.cloneNode(true);
         const pElement = clone.querySelector('.home__recent_nothing');
         if (pElement) {
@@ -336,8 +345,8 @@ function initializeMixitup() {
         });
 }
 
-fetchArticleData().then(async data => {
-        if (!data) {
+Promise.all([fetchArticleData(), fetchTemplates()]).then(async ([data, templates]) => {
+        if (!data || !templates) {
                 return;
         }
 

@@ -42,7 +42,7 @@
                         "id": "edu-1",
                         "type": "education",
                         "org": {
-                                "zh": "",
+                                "zh": "南澳大学",
                                 "en": "University of South Australia"
                         },
                         "location": {
@@ -50,11 +50,11 @@
                                 "en": "Adelaide, AU"
                         },
                         "title": {
-                                "zh": "",
+                                "zh": "信息技术学士",
                                 "en": "Bachelor of Information Technology"
                         },
                         "detail": {
-                                "zh": "",
+                                "zh": "移动应用开发",
                                 "en": "Mobile Application Development"
                         },
                         "start": "2020-09",
@@ -64,7 +64,7 @@
                         "id": "work-1",
                         "type": "work",
                         "org": {
-                                "zh": "",
+                                "zh": "南澳大学咏春拳社",
                                 "en": "UNISA Wing Chun KunFu Club"
                         },
                         "location": {
@@ -72,11 +72,11 @@
                                 "en": "Adelaide, AU"
                         },
                         "title": {
-                                "zh": "",
+                                "zh": "社团管理移动应用开发者",
                                 "en": "Club Management Mobile Application Developer"
                         },
                         "detail": {
-                                "zh": "",
+                                "zh": "带领三人团队完成社团管理系统移动端的设计与开发，测试后部署到用户的云服务器。目前用户数达到 100。",
                                 "en": "Led a three-person team to completely design and develop the mobile application of the club management system, and deployed it in the user's cloud server after testing. At present, the number of users reaches 100."
                         },
                         "start": "2023-07",
@@ -88,41 +88,41 @@
                         "id": "software-design",
                         "title": {
                                 "zh": "软件设计",
-                                "en": ""
+                                "en": "Software Design"
                         },
                         "items": [
                                 {
                                         "name": {
                                                 "zh": "项目需求文档",
-                                                "en": ""
+                                                "en": "Project Requirements Document"
                                         },
                                         "level": "proficient"
                                 },
                                 {
                                         "name": {
                                                 "zh": "UI设计(pixso)",
-                                                "en": ""
+                                                "en": "UI Design (Pixso)"
                                         },
                                         "level": "basic"
                                 },
                                 {
                                         "name": {
                                                 "zh": "统一建模语言(UML)",
-                                                "en": ""
+                                                "en": "Unified Modeling Language (UML)"
                                         },
                                         "level": "proficient"
                                 },
                                 {
                                         "name": {
                                                 "zh": "数据库设计",
-                                                "en": ""
+                                                "en": "Database Design"
                                         },
                                         "level": "expert"
                                 },
                                 {
                                         "name": {
                                                 "zh": "API文档",
-                                                "en": ""
+                                                "en": "API Documentation"
                                         },
                                         "level": "proficient"
                                 }
@@ -132,7 +132,7 @@
                         "id": "programming-languages",
                         "title": {
                                 "zh": "编程语言",
-                                "en": ""
+                                "en": "Programming Languages"
                         },
                         "items": [
                                 {
@@ -204,7 +204,7 @@
                         "id": "frontend",
                         "title": {
                                 "zh": "前端开发",
-                                "en": ""
+                                "en": "Frontend Development"
                         },
                         "items": [
                                 {
@@ -255,7 +255,7 @@
                         "id": "backend",
                         "title": {
                                 "zh": "后端开发",
-                                "en": ""
+                                "en": "Backend Development"
                         },
                         "items": [
                                 {
@@ -299,7 +299,7 @@
                         "id": "devops",
                         "title": {
                                 "zh": "管理部署",
-                                "en": ""
+                                "en": "Deployment and Operations"
                         },
                         "items": [
                                 {
@@ -338,11 +338,11 @@
                         "slug": "persional-website",
                         "category": "main",
                         "name": {
-                                "zh": "",
+                                "zh": "个人网站",
                                 "en": "Persional Website"
                         },
                         "summary": {
-                                "zh": "",
+                                "zh": "这是我的个人网站，用来展示基本信息、文章和项目。",
                                 "en": "This is my personal website. To show my basic information, articles and projects."
                         },
                         "body": {
@@ -352,7 +352,7 @@
                         "time": "2024-03",
                         "cover": "assets/img/PersionalWebsite.png",
                         "alt": {
-                                "zh": "",
+                                "zh": "个人网站",
                                 "en": "Persional Website"
                         },
                         "tags": [
@@ -387,12 +387,12 @@
                         "slug": "club-management-app",
                         "category": "main",
                         "name": {
-                                "zh": "",
+                                "zh": "社团管理应用",
                                 "en": "Club Management App"
                         },
                         "summary": {
                                 "zh": "这是一款正在被使用的手机应用程序。设计开发俱乐部管理系统的移动端应用，经过测试后部署在用户云服务器上。",
-                                "en": ""
+                                "en": "This mobile app is currently in use. It is the mobile client of the club management system, deployed to the user's cloud server after testing."
                         },
                         "body": {
                                 "zh": "",
@@ -401,7 +401,7 @@
                         "time": "2023-09",
                         "cover": "assets/img/clubManagement.png",
                         "alt": {
-                                "zh": "",
+                                "zh": "社团管理应用",
                                 "en": "Club Management App"
                         },
                         "tags": [
@@ -432,11 +432,11 @@
                         "slug": "tank-war-android-game",
                         "category": "main",
                         "name": {
-                                "zh": "",
+                                "zh": "坦克大战 Android 游戏",
                                 "en": "Tank War Android Game"
                         },
                         "summary": {
-                                "zh": "",
+                                "zh": "这是一款基于 libGDX 的 Android 游戏《坦克大战》，加入了道具、敌方坦克、敌方炮塔和迷宫地形。",
                                 "en": "This is an Android mobile game based on libGDX framework - Tank War. Items, hostile tanks, enemy turrets, and maze terrain were introduced."
                         },
                         "body": {
@@ -446,7 +446,7 @@
                         "time": "2022-07",
                         "cover": "assets/img/TankWar.png",
                         "alt": {
-                                "zh": "",
+                                "zh": "坦克大战 Android 游戏",
                                 "en": "Tank War Android Game"
                         },
                         "tags": [
@@ -469,11 +469,11 @@
                         "slug": "python-code-checker",
                         "category": "main",
                         "name": {
-                                "zh": "",
+                                "zh": "Python 代码检查器",
                                 "en": "Python Code Checker"
                         },
                         "summary": {
-                                "zh": "",
+                                "zh": "这是一个 Python 代码检查器，供教师布置课后练习。学生会看到教师录入的题目，提交后自动评分并显示正确答案。",
                                 "en": "This is a Python Code Checker. Used when teachers assign Python exercises after class. Students will see the problems entered by the teacher. After the question is submitted, it will be automatically graded and the correct answer will be displayed."
                         },
                         "body": {
@@ -483,7 +483,7 @@
                         "time": "2022-02",
                         "cover": "assets/img/pythonCodeChecker.png",
                         "alt": {
-                                "zh": "",
+                                "zh": "Python 代码检查器",
                                 "en": "Python Code Checker"
                         },
                         "tags": [
@@ -511,11 +511,11 @@
                         "category": "side",
                         "name": {
                                 "zh": "毛选摘抄解析",
-                                "en": ""
+                                "en": "Notes and Commentary on Selected Works of Mao"
                         },
                         "summary": {
                                 "zh": "毛选摘抄解析旨在深入研究和讲解毛泽东思想精华，提供历史背景、思想内容及其现实意义的全面解析。",
-                                "en": ""
+                                "en": "This project studies and explains key ideas from Mao's selected works, covering historical background, content, and present-day relevance."
                         },
                         "body": {
                                 "zh": "",
@@ -525,16 +525,16 @@
                         "cover": "assets/img/maoxuan.jpeg",
                         "alt": {
                                 "zh": "毛选摘抄解析",
-                                "en": ""
+                                "en": "Notes and Commentary on Selected Works of Mao"
                         },
                         "tags": [
                                 {
                                         "zh": "文章",
-                                        "en": ""
+                                        "en": "Article"
                                 },
                                 {
                                         "zh": "毛共",
-                                        "en": ""
+                                        "en": "Mao and the CPC"
                                 }
                         ],
                         "url": ""
@@ -544,11 +544,11 @@
                         "category": "hobby",
                         "name": {
                                 "zh": "中国历史阶段分割",
-                                "en": ""
+                                "en": "Periodization of Chinese History"
                         },
                         "summary": {
                                 "zh": "中国历史阶段分割主要通过对中国全历史的生产力，生产关系和权利结构划分几个核心时期。并解释每个核心时期的主要内容。",
-                                "en": ""
+                                "en": "This project divides Chinese history into core periods by productive forces, relations of production, and power structure, and explains each period."
                         },
                         "body": {
                                 "zh": "",
@@ -558,20 +558,20 @@
                         "cover": "assets/img/zhongguo.jpeg",
                         "alt": {
                                 "zh": "中国历史阶段分割",
-                                "en": ""
+                                "en": "Periodization of Chinese History"
                         },
                         "tags": [
                                 {
                                         "zh": "历史",
-                                        "en": ""
+                                        "en": "History"
                                 },
                                 {
                                         "zh": "生产",
-                                        "en": ""
+                                        "en": "Production"
                                 },
                                 {
                                         "zh": "权利",
-                                        "en": ""
+                                        "en": "Power"
                                 }
                         ],
                         "url": ""
@@ -581,11 +581,11 @@
                         "category": "other",
                         "name": {
                                 "zh": "双节棍训练",
-                                "en": ""
+                                "en": "Nunchaku Training"
                         },
                         "summary": {
                                 "zh": "双节棍训练旨在通过系统化教学提升双节棍使用技巧，包括基础操作、进阶组合及实战应用，适合各级别爱好者。",
-                                "en": ""
+                                "en": "This project teaches nunchaku through structured lessons, from basic handling to combinations and practical use, for different skill levels."
                         },
                         "body": {
                                 "zh": "",
@@ -595,20 +595,20 @@
                         "cover": "assets/img/shuangjiegun.jpg",
                         "alt": {
                                 "zh": "双节棍训练",
-                                "en": ""
+                                "en": "Nunchaku Training"
                         },
                         "tags": [
                                 {
                                         "zh": "双节棍",
-                                        "en": ""
+                                        "en": "Nunchaku"
                                 },
                                 {
                                         "zh": "武术",
-                                        "en": ""
+                                        "en": "Martial Arts"
                                 },
                                 {
                                         "zh": "训练",
-                                        "en": ""
+                                        "en": "Training"
                                 }
                         ],
                         "url": ""
@@ -617,11 +617,11 @@
                         "slug": "meeting-timer",
                         "category": "main",
                         "name": {
-                                "zh": "",
+                                "zh": "会议计时器",
                                 "en": "Meeting Timer"
                         },
                         "summary": {
-                                "zh": "",
+                                "zh": "这是一个会议计时工具，用来安排和监控会议的各个时段。可以新增、编辑、删除子任务，也可以导入和导出会议。",
                                 "en": "This is a meeting timer tool designed to schedule and monitor different segments of a meeting. It features functions to add, edit, and delete subtasks, along with options to import and export meetings."
                         },
                         "body": {
@@ -631,7 +631,7 @@
                         "time": "2020-07",
                         "cover": "assets/img/MeetingTimer.png",
                         "alt": {
-                                "zh": "",
+                                "zh": "会议计时器",
                                 "en": "Meeting Timer"
                         },
                         "tags": [

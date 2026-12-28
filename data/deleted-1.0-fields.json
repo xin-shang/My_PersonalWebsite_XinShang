@@ -35,8 +35,8 @@
         },
         "scrum38Check": {
                 "issue": "SCRUM-38",
-                "status": "站主已确认案例。经历、技能、项目列表字段的缺译已写入 article.json。项目 body 与 posts 仍待站主提供。",
-                "selfTest": "中英切换后经历、技能名称、项目名称和摘要都有当前语言文字。项目 body 仍为空。"
+                "status": "站主已确认案例。经历、技能、项目列表字段的缺译已写入 article.json。项目 body、posts、联系表单双语占位已备注到 docs/missing-translations.md，后续对应。",
+                "selfTest": "中英切换后经历、技能名称、项目名称和摘要都有当前语言文字。项目 body 仍为空。posts 仍为空数组。联系表单仍显示「名字 (Name)」这类双语占位。"
         },
         "scrum37Check": {
                 "issue": "SCRUM-37",

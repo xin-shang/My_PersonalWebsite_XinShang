@@ -22,6 +22,13 @@ function tagText(tag, lang = currentLang()) {
 }
 
 /**
+ * 首页数量只取资源数组长度。不是数组时记 0，避免再显示手填数字。
+*/
+function countItems(list) {
+        return Array.isArray(list) ? list.length : 0;
+}
+
+/**
  * 主页数据
 */
 async function homeContent(data) {
@@ -31,8 +38,8 @@ async function homeContent(data) {
         updateItem('home-title', textOf(profile.homeTitle, lang));
         updateItem('home-subtitle', textOf(profile.homeSubtitle, lang));
         updateItem('home-description', textOf(profile.summary, lang));
-        updateItem('home-project-num', String((data.projects || []).length));
-        updateItem('home-article-num', String((data.posts || []).length));
+        updateItem('home-project-num', String(countItems(data.projects)));
+        updateItem('home-article-num', String(countItems(data.posts)));
 
         const avatar = profile.avatar;
         if (avatar) {

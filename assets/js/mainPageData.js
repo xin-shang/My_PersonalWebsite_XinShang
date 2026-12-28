@@ -50,6 +50,42 @@ async function homeContent(data) {
 }
 
 /**
+ * 页脚姓名、版权和外链只读 profile。空链接不显示。
+*/
+function footerContent(data) {
+        const lang = currentLang();
+        const profile = data.profile || {};
+        const links = profile.links || {};
+
+        updateItem('footer-name', textOf(profile.name, lang));
+        updateItem('footer-copyright', textOf(profile.copyright, lang));
+
+        [
+                ['footer-link-github', links.github],
+                ['footer-link-stackoverflow', links.stackOverflow],
+                ['footer-link-linkedin', links.linkedIn]
+        ].forEach(([id, url]) => {
+                const link = document.getElementById(id);
+                if (!link) {
+                        return;
+                }
+
+                if (url) {
+                        link.hidden = false;
+                        link.href = url;
+                } else {
+                        link.hidden = true;
+                        link.removeAttribute('href');
+                }
+        });
+}
+
+function renderProfileContent(data) {
+        homeContent(data);
+        footerContent(data);
+}
+
+/**
  * 近期内容：从 posts 取最新 5 篇，等 JSON 加载完成后再渲染。
 */
 async function recentContent(data) {
@@ -365,7 +401,7 @@ Promise.all([fetchArticleData(), fetchTemplates()]).then(async ([data, templates
                 return;
         }
 
-        await homeContent(data);
+        renderProfileContent(data);
         await recentContent(data);
         await introduceContent(data);
         await skillsContent(data);
@@ -375,6 +411,12 @@ Promise.all([fetchArticleData(), fetchTemplates()]).then(async ([data, templates
         window.isDataLoaded = true;
         window.articleData = data;
         document.dispatchEvent(new CustomEvent('dataLoaded'));
+
+        new MutationObserver(() => {
+                if (window.articleData) {
+                        renderProfileContent(window.articleData);
+                }
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
         initializeMixitup();
         setUpLinkWork();

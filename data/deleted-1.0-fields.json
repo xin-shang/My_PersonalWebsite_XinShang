@@ -28,6 +28,21 @@
                         "改完后统一验证：首页没有浏览量；项目量为 8；近期列表不依赖 activityList；旧键不再被页面读取"
                 ]
         },
+        "scrum35Check": {
+                "issue": "SCRUM-35",
+                "status": "首页和简介头像的 HTML 回退路径改为相对路径 assets/img/about.png。加载后仍用 profile.avatar 覆盖。",
+                "selfTest": "打开首页和简介，两处头像 href 都是相对路径，图片能显示。profile.avatar 仍是 assets/img/about.png。"
+        },
+        "scrum34Check": {
+                "issue": "SCRUM-34",
+                "status": "页脚姓名、版权和外链改读 profile。HTML 不再写死社交网址。空链接不显示。版权句子已把 All right reserved 改成 All rights reserved。",
+                "selfTest": "页脚姓名随语言切换。GitHub 图标打开 profile.links.github。临时改 GitHub 地址后，页脚跟着变。临时清空 linkedIn 后该图标不显示。测试数据已撤回。"
+        },
+        "scrum33Check": {
+                "issue": "SCRUM-33",
+                "status": "首页不展示浏览量。语言文件中的 Views / 访问量键已删除。",
+                "selfTest": "首页只有项目量和文章量两个统计。页面和语言文件都不再出现浏览量文案。"
+        },
         "scrum32Check": {
                 "issue": "SCRUM-32",
                 "status": "首页项目量、文章量只由 projects、posts 的数组长度算出。HTML 不再保留手填数字。不是数组时显示 0。",

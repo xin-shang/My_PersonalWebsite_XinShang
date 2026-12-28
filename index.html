@@ -222,7 +222,7 @@
                                                                         </pattern>
                                                                 
                                                                         <!-- 插入头像 (建议尺寸:640 x 940) - 暂时使用动漫头像，而且下面还缺一块儿。用真照片的时候记得补上 -->
-                                                                        <image class="home__img" id="imageBlob" width="640"  href="/assets/img/about.png"/>
+                                                                        <image class="home__img" id="imageBlob" width="640"  href="assets/img/about.png"/>
                                                                 </defs>
                                                         </svg>
                                                 </div>
@@ -293,7 +293,7 @@
                                                                 </pattern>
                                                         
                                                                 <!-- Insert your profile (recommended size: 640 x 940) -->
-                                                                <image class="introduce__img" id="imageBorder" width="640" height="940" href="/assets/img/about.png"/>
+                                                                <image class="introduce__img" id="imageBorder" width="640" height="940" href="assets/img/about.png"/>
                                                         </defs>
                                                 </svg>
                                         </div>
@@ -445,24 +445,22 @@
         <!-- 页脚 -->
         <footer class="footer">
                 <div class="footer__container container">
-                        <h1 class="footer__title" data-key="name_footer" data-section="footer">
-                                Xin Shang
-                        </h1>
+                        <h1 class="footer__title" id="footer-name"></h1>
 
                         <ul class="footer__list">
-                                <a href="https://github.com/xin-shang" class="footer__link home__data-link">
+                                <a class="footer__link home__data-link" id="footer-link-github" hidden>
                                         <i class="footer__icon ri-github-line"></i>
                                 </a>
-                                <a href="https://stackoverflow.com/users/20149582/xin-shang" class="footer__link home__data-link">
+                                <a class="footer__link home__data-link" id="footer-link-stackoverflow" hidden>
                                         <i class="footer__icon ri-stack-overflow-line"></i>
                                 </a>
-                                <a href="https://www.linkedin.com/in/xin-shang-5b5b40237/" class="footer__link home__data-link">
+                                <a class="footer__link home__data-link" id="footer-link-linkedin" hidden>
                                         <i class="footer__icon ri-linkedin-box-line"></i>
-                                </a>    
+                                </a>
                         </ul>
 
                         <span class="footer__copy">
-                                &#169; 尚鑫 (XinShang). All right reserved
+                                &#169; <span id="footer-copyright"></span>
                         </span>
                 </div>
         </footer>

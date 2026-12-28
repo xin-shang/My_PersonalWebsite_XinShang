@@ -28,6 +28,26 @@
                         "改完后统一验证：首页没有浏览量；项目量为 8；近期列表不依赖 activityList；旧键不再被页面读取"
                 ]
         },
+        "scrum39Check": {
+                "issue": "SCRUM-39",
+                "status": "1.0 占位标题和重复标签已从 blogList 与模板中撤下。posts 仍为空，占位文章不进入发布数据。",
+                "selfTest": "首页和博客列表不出现「标题要全显示」。blogList 为空数组。"
+        },
+        "scrum38Check": {
+                "issue": "SCRUM-38",
+                "status": "缺译字段已写入 docs/missing-translations.md，案例标了（案例）。未确认前不写入 article.json。",
+                "selfTest": "清单覆盖经历、技能、项目的缺译字段。占位文章未进入 posts。"
+        },
+        "scrum37Check": {
+                "issue": "SCRUM-37",
+                "status": "简介、经历、技能、项目、文章只取当前语言。技能等级改读语言文件。切换语言后列表重绘。",
+                "selfTest": "英文界面技能等级为 Basic / Proficient / Expert。中文为 基础 / 熟练 / 精通。缺译字段显示空白，不回退到另一种语言。"
+        },
+        "scrum36Check": {
+                "issue": "SCRUM-36",
+                "status": "语言选择写入 localStorage.lang，启动时恢复，并更新 html lang。首次访问默认 en。",
+                "selfTest": "切到中文后刷新，导航仍是中文。清掉 localStorage 后回到英文。"
+        },
         "scrum35Check": {
                 "issue": "SCRUM-35",
                 "status": "首页和简介头像的 HTML 回退路径改为相对路径 assets/img/about.png。加载后仍用 profile.avatar 覆盖。",

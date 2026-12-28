@@ -39,6 +39,9 @@
 
                 "section_subtitle-skills":      "My Skills",
                 "section_title-skills":         "Skills Display",
+                "skill_level_basic":            "Basic",
+                "skill_level_proficient":       "Proficient",
+                "skill_level_expert":           "Expert",
 
                 "section_subtitle-projects":    "My Projects",
                 "section_title-projects":       "Joint/Solo Portfolio",

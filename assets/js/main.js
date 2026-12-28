@@ -71,8 +71,13 @@ let swiperTestimonial;
 
 function initializeSkillsSwiper() {
         const skillCards = document.querySelectorAll('#skills_boxList .skills__item-box');
-        if (!skillCards.length || swiperTestimonial) {
+        if (!skillCards.length) {
                 return;
+        }
+
+        if (swiperTestimonial) {
+                swiperTestimonial.destroy(true, true);
+                swiperTestimonial = null;
         }
 
         swiperTestimonial = new Swiper(".skills__silderBox", {
@@ -103,6 +108,7 @@ function initializeSkillsSwiper() {
 }
 
 document.addEventListener('dataLoaded', initializeSkillsSwiper);
+document.addEventListener('contentRerendered', initializeSkillsSwiper);
 
 if (window.isDataLoaded) {
         initializeSkillsSwiper();

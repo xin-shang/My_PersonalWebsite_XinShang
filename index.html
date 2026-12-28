@@ -14,6 +14,14 @@
         <link rel="stylesheet" href="assets/css/swiper-bundle.min.css"/>
 
         <title>Xin Shang Website</title>
+        <script>
+                try {
+                        var savedLang = localStorage.getItem('lang');
+                        if (savedLang === 'zh' || savedLang === 'en') {
+                                document.documentElement.lang = savedLang;
+                        }
+                } catch (error) {}
+        </script>
 </head>
 
 <body>

@@ -1,4 +1,24 @@
-import { fetchArticleData } from './fetchData.js';
+import { fetchArticleData, fetchLanguageData } from './fetchData.js';
+
+const LANG_STORAGE_KEY = 'lang';
+
+function normalizeLang(lang) {
+        return lang === 'zh' ? 'zh' : 'en';
+}
+
+function readSavedLang() {
+        try {
+                return normalizeLang(localStorage.getItem(LANG_STORAGE_KEY) || document.documentElement.lang || 'en');
+        } catch (error) {
+                return 'en';
+        }
+}
+
+function persistLang(lang) {
+        try {
+                localStorage.setItem(LANG_STORAGE_KEY, lang);
+        } catch (error) {}
+}
 
 function textOf(field, lang) {
         if (field == null) {
@@ -7,28 +27,52 @@ function textOf(field, lang) {
         if (typeof field === 'string') {
                 return field;
         }
-        return field[lang] || field.zh || field.en || '';
+        if (field.lang) {
+                return field[field.lang] || '';
+        }
+        return field[lang] || '';
+}
+
+function setLanguageButtons(lang) {
+        const langE = document.getElementById('english_btn');
+        const langZ = document.getElementById('chinese_btn');
+        if (!langE || !langZ) {
+                return;
+        }
+
+        const englishActive = lang !== 'zh';
+        langE.classList.toggle('active-select', englishActive);
+        langZ.classList.toggle('active-select', !englishActive);
+        langE.disabled = englishActive;
+        langZ.disabled = !englishActive;
 }
 
 function updateLanguageFiles(data) {
         const lang = document.documentElement.lang === 'zh' ? 'zh' : 'en';
         const profile = data.profile || {};
 
-        fetch(`assets/language/${lang}.json`)
-                .then(response => response.json())
-                .then(languageData => {
-                        languageData.header.user_name = textOf(profile.name, lang);
-                        languageData.header.user_role = textOf(profile.role, lang);
-                        languageData.main.home_title = textOf(profile.homeTitle, lang);
-                        languageData.main.home_subtitle = textOf(profile.homeSubtitle, lang);
-                        languageData.main.home_description = textOf(profile.summary, lang);
-                        languageData.main.introduce_description = textOf(profile.introduce, lang);
-                        mappingPage(languageData);
-                });
+        fetchLanguageData(lang).then(languageData => {
+                if (!languageData) {
+                        return;
+                }
+
+                languageData.header.user_name = textOf(profile.name, lang);
+                languageData.header.user_role = textOf(profile.role, lang);
+                languageData.main.home_title = textOf(profile.homeTitle, lang);
+                languageData.main.home_subtitle = textOf(profile.homeSubtitle, lang);
+                languageData.main.home_description = textOf(profile.summary, lang);
+                languageData.main.introduce_description = textOf(profile.introduce, lang);
+                window.languageData = languageData;
+                mappingPage(languageData);
+                document.dispatchEvent(new CustomEvent('languageApplied'));
+        });
 }
 
 function switchLanguage(lang) {
-        document.documentElement.lang = lang;
+        const nextLang = normalizeLang(lang);
+        document.documentElement.lang = nextLang;
+        persistLang(nextLang);
+        setLanguageButtons(nextLang);
 
         fetchArticleData().then(articleData => {
                 if (articleData) {
@@ -48,35 +92,33 @@ function mappingPage(languageData) {
         document.querySelectorAll('[data-key]').forEach(el => {
                 const section = el.dataset.section;
                 const key = el.getAttribute('data-key');
-                el.textContent = languageData[section][key];
+                if (languageData[section] && languageData[section][key] != null) {
+                        el.textContent = languageData[section][key];
+                }
         });
 }
 
+document.addEventListener('contentRerendered', () => {
+        if (window.languageData) {
+                mappingPage(window.languageData);
+        }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
-        switchLanguage('en');
+        switchLanguage(readSavedLang());
+
         const langE = document.getElementById('english_btn');
         const langZ = document.getElementById('chinese_btn');
-
-        langE.classList.add('active-select');
-        document.getElementById('english_btn').disabled = true;
 
         if (langE) {
                 langE.addEventListener('click', () => {
                         switchLanguage('en');
-                        langE.classList.add('active-select');
-                        langZ.classList.remove('active-select');
-                        document.getElementById('english_btn').disabled = true;
-                        document.getElementById('chinese_btn').disabled = false;
                 });
         }
 
         if (langZ) {
                 langZ.addEventListener('click', () => {
                         switchLanguage('zh');
-                        langZ.classList.add('active-select');
-                        langE.classList.remove('active-select');
-                        document.getElementById('chinese_btn').disabled = true;
-                        document.getElementById('english_btn').disabled = false;
                 });
         }
 });

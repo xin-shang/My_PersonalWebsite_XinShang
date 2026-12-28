@@ -931,26 +931,7 @@
                         ]
                 }
         ],
-        "blogList": [
-                {
-                        "blogId": 1,
-                        "blogCategory": "Web",
-                        "blogCreateDate": "2023 01 24",
-                        "blogTitle": "标题要全显示：（以后可以可以考虑在上传端添加限制条件保证标题不会过长）",
-                        "blogTagList": [
-                                "HTML",
-                                "CSS",
-                                "JavaScript",
-                                "PHP",
-                                "MySQL",
-                                "HTML",
-                                "CSS",
-                                "JavaScript",
-                                "PHP",
-                                "MySQL"
-                        ]
-                }
-        ],
+        "blogList": [],
         "contactEmail": "shangxin1227@gmail.com",
         "githubURL": "https://github.com/xin-shang",
         "stackOverflowURL": "https://stackoverflow.com/users/20149582/xin-shang",

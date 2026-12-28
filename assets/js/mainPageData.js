@@ -1,4 +1,4 @@
-import { fetchArticleData, fetchTemplates } from './fetchData.js';
+import { fetchArticleData, fetchTemplates, fetchLanguageData } from './fetchData.js';
 
 function currentLang() {
         return document.documentElement.lang === 'zh' ? 'zh' : 'en';
@@ -11,7 +11,10 @@ function textOf(field, lang = currentLang()) {
         if (typeof field === 'string') {
                 return field;
         }
-        return field[lang] || field.zh || field.en || '';
+        if (field.lang) {
+                return field[field.lang] || '';
+        }
+        return field[lang] || '';
 }
 
 function tagText(tag, lang = currentLang()) {
@@ -19,6 +22,54 @@ function tagText(tag, lang = currentLang()) {
                 return tag;
         }
         return textOf(tag, lang);
+}
+
+function uniqueTagTexts(tags, lang = currentLang()) {
+        const seen = new Set();
+        const result = [];
+
+        (tags || []).forEach((tag) => {
+                const text = tagText(tag, lang).trim();
+                if (!text || seen.has(text)) {
+                        return;
+                }
+                seen.add(text);
+                result.push(text);
+        });
+
+        return result;
+}
+
+function skillLevelText(level) {
+        const key = `skill_level_${level}`;
+        return window.languageData?.main?.[key] || level;
+}
+
+function isPlaceholderTitle(title) {
+        return String(title || '').includes('标题要全显示');
+}
+
+function isPublishablePost(post) {
+        const titleZh = textOf(post.title, 'zh');
+        const titleEn = textOf(post.title, 'en');
+        if (!titleZh && !titleEn) {
+                return false;
+        }
+        if (isPlaceholderTitle(titleZh) || isPlaceholderTitle(titleEn)) {
+                return false;
+        }
+        return Boolean(textOf(post.body, 'zh') || textOf(post.body, 'en'));
+}
+
+function publishedPosts(data) {
+        return (data.posts || []).filter(isPublishablePost);
+}
+
+function clearList(elementId) {
+        const list = document.getElementById(elementId);
+        if (list) {
+                list.innerHTML = '';
+        }
 }
 
 /**
@@ -39,7 +90,7 @@ async function homeContent(data) {
         updateItem('home-subtitle', textOf(profile.homeSubtitle, lang));
         updateItem('home-description', textOf(profile.summary, lang));
         updateItem('home-project-num', String(countItems(data.projects)));
-        updateItem('home-article-num', String(countItems(data.posts)));
+        updateItem('home-article-num', String(countItems(publishedPosts(data))));
 
         const avatar = profile.avatar;
         if (avatar) {
@@ -96,7 +147,7 @@ async function recentContent(data) {
 
         contentList.innerHTML = '';
 
-        const posts = [...(data.posts || [])]
+        const posts = [...publishedPosts(data)]
                 .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
                 .slice(0, 5);
 
@@ -116,6 +167,9 @@ async function recentContent(data) {
 async function introduceContent(data) {
         const lang = currentLang();
         updateItem('introduce-description', textOf(data.profile && data.profile.introduce, lang));
+
+        clearList('education_content-list');
+        clearList('job_content-list');
 
         const experiences = data.experiences || [];
         const educationList = experiences.filter((item) => item.type === 'education');
@@ -154,6 +208,7 @@ async function introduceContent(data) {
 async function skillsContent(data) {
         const lang = currentLang();
         const skillGroups = data.skillGroups || [];
+        clearList('skills_boxList');
 
         for (const [index, group] of skillGroups.entries()) {
                 await addTemplate('#skills_box', 'skills_boxList', '.skills__item-box');
@@ -171,7 +226,7 @@ async function skillsContent(data) {
                         const singleSkill = skillGroupSkillList.querySelectorAll('.skills__detail-item')[itemIndex];
 
                         updateItem_local(singleSkill, '.skills__name', textOf(item.name, lang));
-                        updateItem_local(singleSkill, '.skills__level', item.level);
+                        updateItem_local(singleSkill, '.skills__level', skillLevelText(item.level));
                 }
         }
 }
@@ -182,6 +237,8 @@ async function skillsContent(data) {
 async function projectsContent(data) {
         const lang = currentLang();
         const promises = [];
+        clearList('project_filters');
+        clearList('projects_card-list');
         await addTemplate('#projects_box-filters', 'project_filters');
 
         (data.projects || []).forEach((item, index) => {
@@ -201,8 +258,8 @@ async function projectsContent(data) {
                         image.alt = textOf(item.alt, lang) || textOf(item.name, lang);
 
                         const tagList = projectItem.querySelector('.project__tag_list');
-                        (item.tags || []).forEach((tag) => {
-                                updateTagList('#', 'concent__tag_item', tagText(tag, lang), tagList);
+                        uniqueTagTexts(item.tags, lang).forEach((tag) => {
+                                updateTagList('#', 'concent__tag_item', tag, tagList);
                         });
                 });
 
@@ -217,7 +274,8 @@ async function projectsContent(data) {
 */
 async function blogContent(data) {
         const lang = currentLang();
-        const posts = data.posts || [];
+        const posts = publishedPosts(data);
+        clearList('blogs_list');
 
         for (const [index, item] of posts.entries()) {
                 await addTemplate('#blog_box', 'blogs_list', '.blog__item', 'blog_item', index);
@@ -230,8 +288,8 @@ async function blogContent(data) {
                 updateItem_local(blogItem, '.concent__title', textOf(item.title, lang));
 
                 const tagList = blogItem.querySelector('.concent__tag_list');
-                (item.tags || []).forEach((tag) => {
-                        updateTagList('#', 'concent__tag_item', tagText(tag, lang), tagList);
+                uniqueTagTexts(item.tags, lang).forEach((tag) => {
+                        updateTagList('#', 'concent__tag_item', tag, tagList);
                 });
         }
 }
@@ -359,11 +417,11 @@ function createRecentItem(post, index) {
 
         const tagListDiv = document.createElement('div');
         tagListDiv.className = 'concent__tag_list';
-        (post.tags || []).forEach((tag) => {
+        uniqueTagTexts(post.tags, lang).forEach((tag) => {
                 const tagA = document.createElement('a');
                 tagA.href = '#';
                 tagA.className = 'concent__tag_item';
-                tagA.textContent = tagText(tag, lang);
+                tagA.textContent = tag;
                 tagListDiv.appendChild(tagA);
         });
 
@@ -385,8 +443,15 @@ function setUpLinkWork() {
         linkWork.forEach(l => l.addEventListener('click', activeWork));
 }
 
+let projectMixer;
+
 function initializeMixitup() {
-        mixitup('.projects__card-list', {
+        if (projectMixer) {
+                projectMixer.destroy();
+                projectMixer = null;
+        }
+
+        projectMixer = mixitup('.projects__card-list', {
                 selectors: {
                         target: '.project__card'
                 },
@@ -396,28 +461,44 @@ function initializeMixitup() {
         });
 }
 
-Promise.all([fetchArticleData(), fetchTemplates()]).then(async ([data, templates]) => {
-        if (!data || !templates) {
-                return;
-        }
-
+async function renderLists(data) {
         renderProfileContent(data);
         await recentContent(data);
         await introduceContent(data);
         await skillsContent(data);
         await projectsContent(data);
         await blogContent(data);
+        initializeMixitup();
+        setUpLinkWork();
+}
+
+Promise.all([fetchArticleData(), fetchTemplates(), fetchLanguageData(currentLang())]).then(async ([data, templates, languageData]) => {
+        if (!data || !templates) {
+                return;
+        }
+
+        if (languageData) {
+                window.languageData = languageData;
+        }
+
+        await renderLists(data);
 
         window.isDataLoaded = true;
         window.articleData = data;
         document.dispatchEvent(new CustomEvent('dataLoaded'));
+        document.dispatchEvent(new CustomEvent('contentRerendered'));
+});
 
-        new MutationObserver(() => {
-                if (window.articleData) {
-                        renderProfileContent(window.articleData);
-                }
-        }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+document.addEventListener('languageApplied', async () => {
+        if (!window.articleData || !window.isDataLoaded) {
+                return;
+        }
 
-        initializeMixitup();
-        setUpLinkWork();
+        const languageData = await fetchLanguageData(currentLang());
+        if (languageData) {
+                window.languageData = languageData;
+        }
+
+        await renderLists(window.articleData);
+        document.dispatchEvent(new CustomEvent('contentRerendered'));
 });

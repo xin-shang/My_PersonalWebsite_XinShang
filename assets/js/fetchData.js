@@ -4,6 +4,7 @@
 
 let articleDataPromise;
 let templatesPromise;
+const languageDataPromises = {};
 
 export function fetchArticleData() {
         if (!articleDataPromise) {
@@ -16,6 +17,21 @@ export function fetchArticleData() {
         }
 
         return articleDataPromise;
+}
+
+export function fetchLanguageData(lang) {
+        const language = lang === 'zh' ? 'zh' : 'en';
+
+        if (!languageDataPromises[language]) {
+                languageDataPromises[language] = fetch(`assets/language/${language}.json`)
+                        .then(response => response.json())
+                        .catch(error => {
+                                languageDataPromises[language] = undefined;
+                                console.error('Error:', error);
+                        });
+        }
+
+        return languageDataPromises[language];
 }
 
 export function fetchTemplates() {

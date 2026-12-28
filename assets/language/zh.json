@@ -39,6 +39,9 @@
 
                 "section_subtitle-skills":      "我的技能",
                 "section_title-skills":         "技能展示",
+                "skill_level_basic":            "基础",
+                "skill_level_proficient":       "熟练",
+                "skill_level_expert":           "精通",
 
                 "section_subtitle-projects":    "我的项目",
                 "section_title-projects":       "联合/个人 作品集",

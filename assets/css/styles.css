@@ -2010,13 +2010,38 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 
-/* 登录页：沿用联系表单的输入和按钮，只做入口外壳 */
+/* 登录页：底色与技能模块相同，只做入口外壳 */
 .login {
-        background-color: var(--body-color-f);
+        background-color: var(--body-color-s);
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
 }
 
 .login__container {
         min-width: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        row-gap: 2rem;
+        width: 100%;
+        min-height: calc(100dvh - 7rem);
+}
+
+.login__back--top {
+        align-self: flex-start;
+        margin-bottom: 0;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border-color);
+        width: 100%;
+}
+
+.login__panel {
+        width: 100%;
+        max-width: 40rem;
+        margin-inline: auto;
+        padding-block: 1rem;
 }
 
 .login__text {
@@ -2039,6 +2064,18 @@ input[type="search"]::-webkit-search-cancel-button {
         position: static;
         min-height: 1.25rem;
         text-align: center;
+}
+
+.login__actions {
+        display: flex;
+        justify-content: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-color);
+}
+
+.login__actions .button.login__back--bottom {
+        color: var(--on-accent-color);
+        margin-bottom: 0;
 }
 
 /* 项目详情页：沿用主页版心、标题和按钮 */

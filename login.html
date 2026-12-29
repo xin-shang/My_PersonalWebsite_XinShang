@@ -109,28 +109,35 @@
 
         <main class="main">
                 <section class="login section" id="login">
-                        <div class="login__container container content">
-                                <a href="index.html#home" class="project-detail__back" data-key="login_back" data-section="main">Back to Home</a>
-                                <div class="login__text">
-                                        <h3 class="section__subtitle" data-key="section_subtitle-login" data-section="main">Admin</h3>
-                                        <h1 class="section__title" data-key="section_title-login" data-section="main">Sign In</h1>
-                                        <p class="login__notice" data-key="login_notice" data-section="main">
-                                                Admin features are not open yet. This page does not check accounts or connect to a backend.
-                                        </p>
+                        <div class="login__container container">
+                                <a href="index.html#home" class="project-detail__back login__back login__back--top" data-key="login_back" data-section="main">Back to Home</a>
+
+                                <div class="login__panel">
+                                        <div class="login__text">
+                                                <h3 class="section__subtitle" data-key="section_subtitle-login" data-section="main">Console</h3>
+                                                <h1 class="section__title" data-key="section_title-login" data-section="main">Sign In</h1>
+                                                <p class="login__notice" data-key="login_notice" data-section="main">
+                                                        Admin features are not open yet. This page does not check accounts or connect to a backend.
+                                                </p>
+                                        </div>
+
+                                        <form class="contact__form login__form" id="login-form" action="" method="post" onsubmit="return false;">
+                                                <div class="contact__field">
+                                                        <label class="visually-hidden" for="login-account" data-key="login_account" data-section="main">Account</label>
+                                                        <input type="text" id="login-account" name="account" required placeholder="Account" data-placeholder-key="login_account" data-section="main" class="contact__input" autocomplete="username">
+                                                </div>
+                                                <div class="contact__field">
+                                                        <label class="visually-hidden" for="login-password" data-key="login_password" data-section="main">Password</label>
+                                                        <input type="password" id="login-password" name="password" required placeholder="Password" data-placeholder-key="login_password" data-section="main" class="contact__input" autocomplete="current-password">
+                                                </div>
+                                                <button type="submit" class="button contact__button" data-key="login_submit" data-section="main">Sign In</button>
+                                                <p class="contact__message login__message" id="login-message" aria-live="polite"></p>
+                                        </form>
                                 </div>
 
-                                <form class="contact__form login__form" id="login-form" action="" method="post" onsubmit="return false;">
-                                        <div class="contact__field">
-                                                <label class="visually-hidden" for="login-account" data-key="login_account" data-section="main">Account</label>
-                                                <input type="text" id="login-account" name="account" required placeholder="Account" data-placeholder-key="login_account" data-section="main" class="contact__input" autocomplete="username">
-                                        </div>
-                                        <div class="contact__field">
-                                                <label class="visually-hidden" for="login-password" data-key="login_password" data-section="main">Password</label>
-                                                <input type="password" id="login-password" name="password" required placeholder="Password" data-placeholder-key="login_password" data-section="main" class="contact__input" autocomplete="current-password">
-                                        </div>
-                                        <p class="contact__message login__message" id="login-message" aria-live="polite"></p>
-                                        <button type="submit" class="button contact__button" data-key="login_submit" data-section="main">Sign In</button>
-                                </form>
+                                <div class="login__actions">
+                                        <a href="index.html#home" class="button project-detail__back login__back login__back--bottom" data-key="login_back" data-section="main">Back to Home</a>
+                                </div>
                         </div>
                 </section>
         </main>

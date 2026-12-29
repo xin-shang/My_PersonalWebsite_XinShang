@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="description" content="Sign in shell for the site owner. Admin features are not open yet."/>
+
+        <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon"/>
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet"/>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"/>
+        <script src="assets/js/theme-config.js"></script>
+        <link rel="stylesheet" href="assets/css/styles.css"/>
+
+        <title>Login | Xin Shang</title>
+        <script>
+                try {
+                        var savedLang = localStorage.getItem('lang');
+                        if (savedLang === 'zh' || savedLang === 'en') {
+                                document.documentElement.lang = savedLang;
+                        }
+                } catch (error) {}
+        </script>
+</head>
+
+<body>
+        <header class="header" id="header">
+                <nav class="nav container">
+                        <div class="nav__menu" id="nav-menu">
+                                <ul class="nav__list">
+                                        <li class="nav__item">
+                                                <a href="index.html#home" class="nav__link" data-key="home" data-section="header">Home</a>
+                                        </li>
+                                        <li class="nav__item">
+                                                <a href="index.html#introduce" class="nav__link" data-key="introduce" data-section="header">Introduce</a>
+                                        </li>
+                                        <li class="nav__item">
+                                                <a href="index.html#skills" class="nav__link" data-key="skills" data-section="header">Skills</a>
+                                        </li>
+                                        <li class="nav__item">
+                                                <a href="index.html#projects" class="nav__link" data-key="projects" data-section="header">Projects</a>
+                                        </li>
+                                        <li class="nav__item">
+                                                <a href="index.html#blogs" class="nav__link" data-key="blogs" data-section="header">Blogs</a>
+                                        </li>
+                                        <li class="nav__item">
+                                                <a href="index.html#timeline" class="nav__link" data-key="timeline" data-section="header">Timeline</a>
+                                        </li>
+                                        <li class="nav__item">
+                                                <a href="index.html#contact" class="nav__link" data-key="contact" data-section="header">Contact</a>
+                                        </li>
+                                </ul>
+                                <button type="button" class="nav__close" id="nav-close" aria-label="Close menu" data-aria-key="menu_close" data-section="header">
+                                        <i class="ri-close-line" aria-hidden="true"></i>
+                                </button>
+                        </div>
+
+                        <div class="nav__icon-list">
+                                <button type="button" class="nav__search-icon" id="search-button" aria-label="Open search" aria-controls="search" aria-expanded="false" data-aria-key="search_open" data-section="header">
+                                        <i class="ri-search-line" aria-hidden="true"></i>
+                                </button>
+                                <a href="login.html" class="nav__user-icon" id="user-button" aria-label="Open login" data-aria-key="user_open" data-section="header">
+                                        <i class="ri-user-line" aria-hidden="true"></i>
+                                </a>
+                                <button type="button" class="nav__user-icon" id="setting-button" aria-label="Open settings" aria-controls="sitting" aria-expanded="false" data-aria-key="setting_open" data-section="header">
+                                        <i class="ri-settings-3-line" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="nav__menu-icon" id="nav-menu-icon" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false" data-aria-key="menu_open" data-section="header">
+                                        <i class="ri-menu-line" aria-hidden="true"></i>
+                                </button>
+                        </div>
+                </nav>
+        </header>
+
+        <div class="search" id="search">
+                <form action="" class="search__form">
+                        <i class="ri-search-line search__icon" aria-hidden="true"></i>
+                        <label class="visually-hidden" for="search-input" data-key="search_placeholder" data-section="header">Search projects and articles</label>
+                        <input type="search" id="search-input" placeholder="Search projects and articles" class="search__input" autocomplete="off">
+                </form>
+                <button type="button" class="search__close" id="search-close" aria-label="Close search" data-aria-key="search_close" data-section="header">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                </button>
+                <div class="search__results" id="search-results" hidden></div>
+        </div>
+
+        <div class="setting search" id="sitting">
+                <div class="setting__box">
+                        <div class="setting__item">
+                                <p class="setting__name" data-key="setting_lang" data-section="header">Language</p>
+                                <div class="two__button">
+                                        <button type="button" class="language__item-box left__but" id="english_btn">English</button>
+                                        <button type="button" class="language__item-box right__but" id="chinese_btn">中文</button>
+                                </div>
+                        </div>
+                        <div class="setting__item">
+                                <p class="setting__name" data-key="setting_theme" data-section="header">Theme</p>
+                                <div class="two__button">
+                                        <button type="button" class="language__item-box left__but" id="night_btn" data-key="theme_night" data-section="header">Night</button>
+                                        <button type="button" class="language__item-box right__but" id="light_btn" data-key="theme_light" data-section="header">Light</button>
+                                </div>
+                        </div>
+                </div>
+                <button type="button" class="search__close setting__close" id="setting-close" aria-label="Close settings" data-aria-key="setting_close" data-section="header">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                </button>
+        </div>
+
+        <main class="main">
+                <section class="login section" id="login">
+                        <div class="login__container container content">
+                                <a href="index.html#home" class="project-detail__back" data-key="login_back" data-section="main">Back to Home</a>
+                                <div class="login__text">
+                                        <h3 class="section__subtitle" data-key="section_subtitle-login" data-section="main">Admin</h3>
+                                        <h1 class="section__title" data-key="section_title-login" data-section="main">Sign In</h1>
+                                        <p class="login__notice" data-key="login_notice" data-section="main">
+                                                Admin features are not open yet. This page does not check accounts or connect to a backend.
+                                        </p>
+                                </div>
+
+                                <form class="contact__form login__form" id="login-form" action="" method="post" onsubmit="return false;">
+                                        <div class="contact__field">
+                                                <label class="visually-hidden" for="login-account" data-key="login_account" data-section="main">Account</label>
+                                                <input type="text" id="login-account" name="account" required placeholder="Account" data-placeholder-key="login_account" data-section="main" class="contact__input" autocomplete="username">
+                                        </div>
+                                        <div class="contact__field">
+                                                <label class="visually-hidden" for="login-password" data-key="login_password" data-section="main">Password</label>
+                                                <input type="password" id="login-password" name="password" required placeholder="Password" data-placeholder-key="login_password" data-section="main" class="contact__input" autocomplete="current-password">
+                                        </div>
+                                        <p class="contact__message login__message" id="login-message" aria-live="polite"></p>
+                                        <button type="submit" class="button contact__button" data-key="login_submit" data-section="main">Sign In</button>
+                                </form>
+                        </div>
+                </section>
+        </main>
+
+        <footer class="footer">
+                <div class="footer__container container">
+                        <h1 class="footer__title" id="footer-name"></h1>
+                        <ul class="footer__list">
+                                <a class="footer__link home__data-link" id="footer-link-github" hidden>
+                                        <i class="footer__icon ri-github-line"></i>
+                                </a>
+                                <a class="footer__link home__data-link" id="footer-link-stackoverflow" hidden>
+                                        <i class="footer__icon ri-stack-overflow-line"></i>
+                                </a>
+                                <a class="footer__link home__data-link" id="footer-link-linkedin" hidden>
+                                        <i class="footer__icon ri-linkedin-box-line"></i>
+                                </a>
+                        </ul>
+                        <span class="footer__copy">
+                                &#169; <span id="footer-copyright"></span>
+                        </span>
+                </div>
+        </footer>
+
+        <button type="button" class="scroll__up" id="scroll-up" aria-label="Back to top" data-aria-key="scroll_up" data-section="header">
+                <i class="ri-arrow-up-line" aria-hidden="true"></i>
+        </button>
+
+        <script src="assets/js/globalData.js"></script>
+        <script src="assets/js/login.js" type="module"></script>
+        <script src="assets/js/change-lan.js" type="module"></script>
+        <script src="assets/js/search.js" type="module"></script>
+        <script src="assets/js/theme.js"></script>
+        <script src="assets/js/main.js"></script>
+</body>
+</html>

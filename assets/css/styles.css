@@ -2010,6 +2010,37 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 
+/* 登录页：沿用联系表单的输入和按钮，只做入口外壳 */
+.login {
+        background-color: var(--body-color-f);
+}
+
+.login__container {
+        min-width: 0;
+}
+
+.login__text {
+        text-align: center;
+}
+
+.login__notice {
+        max-width: 40rem;
+        margin: 1rem auto 0;
+        color: var(--text-color);
+        font-size: var(--small-font-size);
+}
+
+.login__form {
+        width: 100%;
+        margin-top: 2rem;
+}
+
+.login__message {
+        position: static;
+        min-height: 1.25rem;
+        text-align: center;
+}
+
 /* 项目详情页：沿用主页版心、标题和按钮 */
 .project-detail .content {
         min-width: 0;

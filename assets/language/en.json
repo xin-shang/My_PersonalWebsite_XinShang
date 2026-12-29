@@ -27,7 +27,8 @@
                 "setting_close":        "Close settings",
                 "menu_open":            "Open menu",
                 "menu_close":           "Close menu",
-                "scroll_up":            "Back to top"
+                "scroll_up":            "Back to top",
+                "user_open":            "Open login"
         },
 
         "main" : {
@@ -96,7 +97,17 @@
                 "contact_success":              "Message sent.",
                 "contact_error":                "Message could not be sent. Please try again later.",
 
-                "send_message_contact":         "Send Message"
+                "send_message_contact":         "Send Message",
+
+                "section_subtitle-login":       "Admin",
+                "section_title-login":          "Sign In",
+                "section_title_login_page":     "Login",
+                "login_account":                "Account",
+                "login_password":               "Password",
+                "login_submit":                 "Sign In",
+                "login_notice":                 "Admin features are not open yet. This page does not check accounts or connect to a backend.",
+                "login_closed":                 "Admin features are not open yet.",
+                "login_back":                   "Back to Home"
         },
 
         "footer": {

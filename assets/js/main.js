@@ -1,63 +1,224 @@
 /**
- * 搜索
-*/ 
+ * 搜索、设置、菜单：开关、Esc、焦点留在浮层内，关闭后回到触发按钮
+*/
 const search = document.getElementById('search'),
         searchBtn = document.getElementById('search-button'),
         searchClose = document.getElementById('search-close');
 
-if (searchBtn && search) {
-        searchBtn.addEventListener('click', () => {
-                search.classList.add('show-search');
-        });
-}
-
-if (searchClose && search) {
-        searchClose.addEventListener('click', () => {
-                search.classList.remove('show-search');
-        });
-}
-
-
-/**
- * 设置
-*/ 
 const setting = document.getElementById('sitting'),
         settingBtn = document.getElementById('setting-button'),
         settingClose = document.getElementById('setting-close');
 
-if (settingBtn && setting) {
-        settingBtn.addEventListener('click', () => {
-                setting.classList.add('show-search');
+const navMenu = document.getElementById('nav-menu'),
+        navMenuIcon = document.getElementById('nav-menu-icon'),
+        navClose = document.getElementById('nav-close');
+
+const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+let lastOverlayTrigger = null;
+
+function isNarrowScreen() {
+        return window.matchMedia('(max-width: 1023px)').matches;
+}
+
+function setExpanded(button, expanded) {
+        if (button) {
+                button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        }
+}
+
+function getFocusableElements(container) {
+        if (!container) {
+                return [];
+        }
+        return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter((element) => {
+                return element.getClientRects().length > 0;
         });
+}
+
+function getOpenOverlay() {
+        if (search && search.classList.contains('show-search')) {
+                return { panel: search, trigger: searchBtn, close: closeSearch };
+        }
+        if (setting && setting.classList.contains('show-search')) {
+                return { panel: setting, trigger: settingBtn, close: closeSetting };
+        }
+        if (navMenu && navMenu.classList.contains('show__menu') && isNarrowScreen()) {
+                return { panel: navMenu, trigger: navMenuIcon, close: closeMenu };
+        }
+        return null;
+}
+
+function restoreTriggerFocus(trigger) {
+        const target = trigger || lastOverlayTrigger;
+        if (target && typeof target.focus === 'function') {
+                target.focus();
+        }
+        lastOverlayTrigger = null;
+}
+
+function openSearch() {
+        if (!search) {
+                return;
+        }
+        closeSetting(false);
+        closeMenu(false);
+        lastOverlayTrigger = searchBtn;
+        search.classList.add('show-search');
+        setExpanded(searchBtn, true);
+        const input = search.querySelector('.search__input');
+        if (input) {
+                input.focus();
+        }
+}
+
+function closeSearch(restoreFocus) {
+        if (!search || !search.classList.contains('show-search')) {
+                return;
+        }
+        search.classList.remove('show-search');
+        setExpanded(searchBtn, false);
+        if (restoreFocus !== false) {
+                restoreTriggerFocus(searchBtn);
+        }
+}
+
+function openSetting() {
+        if (!setting) {
+                return;
+        }
+        closeSearch(false);
+        closeMenu(false);
+        lastOverlayTrigger = settingBtn;
+        setting.classList.add('show-search');
+        setExpanded(settingBtn, true);
+        const first = getFocusableElements(setting)[0];
+        if (first) {
+                first.focus();
+        }
+}
+
+function closeSetting(restoreFocus) {
+        if (!setting || !setting.classList.contains('show-search')) {
+                return;
+        }
+        setting.classList.remove('show-search');
+        setExpanded(settingBtn, false);
+        if (restoreFocus !== false) {
+                restoreTriggerFocus(settingBtn);
+        }
+}
+
+function openMenu() {
+        if (!navMenu) {
+                return;
+        }
+        closeSearch(false);
+        closeSetting(false);
+        lastOverlayTrigger = navMenuIcon;
+        navMenu.classList.add('show__menu');
+        setExpanded(navMenuIcon, true);
+        const first = getFocusableElements(navMenu)[0];
+        if (first) {
+                first.focus();
+        }
+}
+
+function closeMenu(restoreFocus) {
+        if (!navMenu || !navMenu.classList.contains('show__menu')) {
+                return;
+        }
+        navMenu.classList.remove('show__menu');
+        setExpanded(navMenuIcon, false);
+        if (restoreFocus !== false) {
+                restoreTriggerFocus(navMenuIcon);
+        }
+}
+
+if (searchBtn && search) {
+        searchBtn.setAttribute('aria-expanded', 'false');
+        searchBtn.addEventListener('click', openSearch);
+}
+
+if (searchClose && search) {
+        searchClose.addEventListener('click', () => {
+                closeSearch(true);
+        });
+}
+
+if (settingBtn && setting) {
+        settingBtn.setAttribute('aria-expanded', 'false');
+        settingBtn.addEventListener('click', openSetting);
 }
 
 if (settingClose && setting) {
         settingClose.addEventListener('click', () => {
-                setting.classList.remove('show-search');
+                closeSetting(true);
         });
 }
 
-
-/**
- * 菜单
-*/ 
-const navMenu = document.getElementById('nav-menu'),
-        navMenuIcon = document.getElementById('nav-menu-icon'),
-        navClose = document.getElementById('nav-close')
-
-// 显示菜单 验证是否存在常量
-if(navMenuIcon) {
+if (navMenuIcon && navMenu) {
+        navMenuIcon.setAttribute('aria-expanded', 'false');
         navMenuIcon.addEventListener('click', () => {
-                navMenu.classList.add('show__menu')
-        })
+                if (navMenu.classList.contains('show__menu')) {
+                        closeMenu(true);
+                } else {
+                        openMenu();
+                }
+        });
 }
 
-// 隐藏菜单
-if(navClose) {
+if (navClose && navMenu) {
         navClose.addEventListener('click', () => {
-                navMenu.classList.remove('show__menu')
-        })
+                closeMenu(true);
+        });
 }
+
+document.addEventListener('keydown', (event) => {
+        const overlay = getOpenOverlay();
+        if (!overlay) {
+                return;
+        }
+
+        if (event.key === 'Escape') {
+                event.preventDefault();
+                overlay.close(true);
+                return;
+        }
+
+        if (event.key !== 'Tab') {
+                return;
+        }
+
+        const focusable = getFocusableElements(overlay.panel);
+        if (!focusable.length) {
+                event.preventDefault();
+                return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!overlay.panel.contains(document.activeElement)) {
+                event.preventDefault();
+                first.focus();
+                return;
+        }
+        if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+        }
+});
+
+document.querySelectorAll('.nav__menu .nav__link').forEach((link) => {
+        link.addEventListener('click', () => {
+                if (isNarrowScreen()) {
+                        closeMenu(false);
+                }
+        });
+});
     
 
 /**
@@ -157,7 +318,7 @@ if (contactFrom) {
 document.addEventListener('click', function(e) {
         // 检查点击事件的目标是否为菜单或菜单图标的一个子元素  // 并且菜单是显示的
         if (navMenu && navMenuIcon && !navMenu.contains(e.target) && !navMenuIcon.contains(e.target) && navMenu.classList.contains('show__menu')) {
-                navMenu.classList.remove('show__menu');         // 如果不是，移除show__menu类，以隐藏菜单
+                closeMenu(true);
         }
 });
 

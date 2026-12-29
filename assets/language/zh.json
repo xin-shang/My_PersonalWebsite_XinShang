@@ -20,7 +20,13 @@
                 "search_placeholder":   "搜索项目和文章",
                 "search_empty":         "没有找到相关的项目或文章。",
                 "search_type_project":  "项目",
-                "search_type_post":     "文章"
+                "search_type_post":     "文章",
+                "search_open":          "打开搜索",
+                "search_close":         "关闭搜索",
+                "setting_open":         "打开设置",
+                "setting_close":        "关闭设置",
+                "menu_open":            "打开菜单",
+                "menu_close":           "关闭菜单"
         },
 
         "main" : {
@@ -81,6 +87,9 @@
 
                 "section_subtitle-contact":     "联系我",
                 "section_title-contact":        "取得联系",
+                "contact_name":                 "名字",
+                "contact_email":                "邮箱",
+                "contact_message":              "内容/信息",
 
                 "send_message_contact":         "发送信息"
         },

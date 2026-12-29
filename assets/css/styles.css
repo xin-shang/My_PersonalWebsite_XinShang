@@ -151,6 +151,26 @@ button {
         cursor: pointer;                /* 鼠标变手指 */
         border: none;                   /* 无边框 */
         outline: none;                  /* 无线 */
+        background: transparent;
+        color: inherit;
+}
+
+/* 键盘焦点：鼠标点击不强调，Tab 时给出可见轮廓 */
+:focus-visible {
+        outline: 2px solid var(--first-color);
+        outline-offset: 3px;
+}
+
+.visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
 }
 
 /* 图片 */
@@ -260,6 +280,9 @@ svg {
 .nav__menu-icon,
 .nav__close {
         display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
         font-size: var(--h3-font-size);
         color: var(--title-color);
         cursor: pointer;
@@ -401,10 +424,16 @@ svg {
         color: var(--text-color);
 }
 
+.search__input:focus-visible {
+        outline: 2px solid var(--first-color);
+        outline-offset: 2px;
+}
+
 /* 搜索 - 关闭 */
 .search__close {
         display: flex;
         justify-content: center;
+        padding: 0;
         transform: translateY(-10rem);
         font-size: var(--h1-font-size);
         font-weight: var(--font-medium);
@@ -1026,6 +1055,10 @@ input[type="search"]::-webkit-search-cancel-button {
         row-gap: 1rem;
 }
 
+.contact__field {
+        display: grid;
+}
+
 /* 联系 - 表单 */
 .contact__form {
         position: relative;
@@ -1036,12 +1069,18 @@ input[type="search"]::-webkit-search-cancel-button {
 
 /* 联系 - 输入 */
 .contact__input {
+        width: 100%;
         padding: 1rem 1.25rem;
         border-radius: .5rem;
         background-color: var(--container-color);
         color: var(--title-color);
         border: none;   /* 移除边框 */
         outline: none;  /* 移除焦点时的轮廓线 */
+}
+
+.contact__input:focus-visible {
+        outline: 2px solid var(--first-color);
+        outline-offset: 2px;
 }
 
 /* 联系 - 输入 - 提示内容 */

@@ -77,16 +77,16 @@
                                 </ul>
 
                                 <!-- 列表 - 关闭 -->
-                                <div class="nav__close" id="nav-close">
-                                        <i class="ri-close-line"></i>
-                                </div>
+                                <button type="button" class="nav__close" id="nav-close" aria-label="Close menu" data-aria-key="menu_close" data-section="header">
+                                        <i class="ri-close-line" aria-hidden="true"></i>
+                                </button>
                         </div>
 
                         <div class="nav__icon-list">
                                 <!-- 导航栏 - 搜索 -->
-                                <div class="nav__search-icon" id="search-button">
-                                        <i class="ri-search-line"></i>
-                                </div>
+                                <button type="button" class="nav__search-icon" id="search-button" aria-label="Open search" aria-controls="search" aria-expanded="false" data-aria-key="search_open" data-section="header">
+                                        <i class="ri-search-line" aria-hidden="true"></i>
+                                </button>
 
                                 <!-- 导航栏 - 用户 -->
                                 <div class="nav__user-icon" id="uesr-button">
@@ -94,14 +94,14 @@
                                 </div>
 
                                 <!-- 导航栏 - 设置 -->
-                                <div class="nav__user-icon" id="setting-button">
-                                        <i class="ri-settings-3-line"></i>
-                                </div>
+                                <button type="button" class="nav__user-icon" id="setting-button" aria-label="Open settings" aria-controls="sitting" aria-expanded="false" data-aria-key="setting_open" data-section="header">
+                                        <i class="ri-settings-3-line" aria-hidden="true"></i>
+                                </button>
 
                                 <!-- 导航栏 - 目录 -->
-                                <div class="nav__menu-icon" id="nav-menu-icon">
-                                        <i class="ri-menu-line"></i>
-                                </div>
+                                <button type="button" class="nav__menu-icon" id="nav-menu-icon" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false" data-aria-key="menu_open" data-section="header">
+                                        <i class="ri-menu-line" aria-hidden="true"></i>
+                                </button>
                         </div>
                 </nav>
         </header>
@@ -109,10 +109,13 @@
         <!-- 搜索 -->
         <div class="search" id="search">
                 <form action="" class="search__form">
-                        <i class="ri-search-line search__icon"></i>
-                        <input type="search" placeholder="Search projects and articles" class="search__input" autocomplete="off">
+                        <i class="ri-search-line search__icon" aria-hidden="true"></i>
+                        <label class="visually-hidden" for="search-input" data-key="search_placeholder" data-section="header">Search projects and articles</label>
+                        <input type="search" id="search-input" placeholder="Search projects and articles" class="search__input" autocomplete="off">
                 </form>
-                <i class="ri-close-line search__close" id="search-close"></i>
+                <button type="button" class="search__close" id="search-close" aria-label="Close search" data-aria-key="search_close" data-section="header">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                </button>
                 <div class="search__results" id="search-results" hidden></div>
         </div>
 
@@ -128,10 +131,10 @@
                                         Language
                                 </p>
                                 <div class="two__button">
-                                        <button class="language__item-box left__but" id="english_btn">
+                                        <button type="button" class="language__item-box left__but" id="english_btn">
                                                 English
                                         </button>
-                                        <button class="language__item-box right__but" id="chinese_btn">
+                                        <button type="button" class="language__item-box right__but" id="chinese_btn">
                                                 中文
                                         </button>
                                 </div>
@@ -141,17 +144,19 @@
                                         Theme
                                 </p>
                                 <div class="two__button">
-                                        <button class="language__item-box left__but" id="night_btn" data-key="theme_night" data-section="header">
+                                        <button type="button" class="language__item-box left__but" id="night_btn" data-key="theme_night" data-section="header">
                                                 Night
                                         </button>
-                                        <button class="language__item-box right__but" id="light_btn" data-key="theme_light" data-section="header">
+                                        <button type="button" class="language__item-box right__but" id="light_btn" data-key="theme_light" data-section="header">
                                                 Light
                                         </button>
                                 </div>
                         </div>
                 </div>
 
-                <i class="ri-close-line search__close setting__close" id="setting-close"></i>
+                <button type="button" class="search__close setting__close" id="setting-close" aria-label="Close settings" data-aria-key="setting_close" data-section="header">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                </button>
         </div>
 
         <!-- 内容 -->
@@ -452,10 +457,17 @@
                                         <div class="Contact__form">
                                                 <form action="" class="contact__form" id="contact-form">
                                                         <div class="contact__group">
-                                                                <input type="text" name="user_name" required placeholder="名字 (Name)" class="contact__input">
-                                                                <input type="email" name="user_email" required placeholder="邮箱 (Email)" class="contact__input">
+                                                                <div class="contact__field">
+                                                                        <label class="visually-hidden" for="contact-name" data-key="contact_name" data-section="main">Name</label>
+                                                                        <input type="text" id="contact-name" name="user_name" required placeholder="名字 (Name)" class="contact__input">
+                                                                </div>
+                                                                <div class="contact__field">
+                                                                        <label class="visually-hidden" for="contact-email" data-key="contact_email" data-section="main">Email</label>
+                                                                        <input type="email" id="contact-email" name="user_email" required placeholder="邮箱 (Email)" class="contact__input">
+                                                                </div>
                                                         </div>
-                                                        <textarea name="user_project" required placeholder="内容/信息 (Content/Message)" class="contact__input"></textarea>
+                                                        <label class="visually-hidden" for="contact-text" data-key="contact_message" data-section="main">Content/Message</label>
+                                                        <textarea id="contact-text" name="user_project" required placeholder="内容/信息 (Content/Message)" class="contact__input"></textarea>
                                                         <p class="contact__message" id="contact-message">
                                                                 
                                                         </p>

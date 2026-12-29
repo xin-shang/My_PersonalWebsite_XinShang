@@ -90,6 +90,10 @@
                 "contact_name":                 "Name",
                 "contact_email":                "Email",
                 "contact_message":              "Content/Message",
+                "contact_privacy":              "The name, email, and message you enter are sent through EmailJS to the site owner's mailbox.",
+                "contact_sending":              "Sending...",
+                "contact_success":              "Message sent.",
+                "contact_error":                "Message could not be sent. Please try again later.",
 
                 "send_message_contact":         "Send Message"
         },

@@ -97,6 +97,14 @@ function mappingPage(languageData) {
                         el.setAttribute('aria-label', languageData[section][key]);
                 }
         });
+
+        document.querySelectorAll('[data-placeholder-key]').forEach(el => {
+                const section = el.dataset.section;
+                const key = el.getAttribute('data-placeholder-key');
+                if (languageData[section] && languageData[section][key] != null) {
+                        el.setAttribute('placeholder', languageData[section][key]);
+                }
+        });
 }
 
 document.addEventListener('contentRerendered', () => {

@@ -1048,6 +1048,14 @@ input[type="search"]::-webkit-search-cancel-button {
         margin-bottom: 2rem;
 }
 
+.contact__privacy {
+        max-width: 40rem;
+        margin: 1rem auto 0;
+        color: var(--text-color);
+        font-size: var(--small-font-size);
+        text-align: center;
+}
+
 /* 联系 - 表单 / 组 */
 .contact__form,
 .contact__group {
@@ -1099,6 +1107,11 @@ input[type="search"]::-webkit-search-cancel-button {
 .contact__button {
         justify-self: center;
         cursor: pointer;
+}
+
+.contact__button:disabled {
+        cursor: not-allowed;
+        opacity: .65;
 }
 
 /* 联系 - 提示信息 */

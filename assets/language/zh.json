@@ -90,6 +90,10 @@
                 "contact_name":                 "名字",
                 "contact_email":                "邮箱",
                 "contact_message":              "内容/信息",
+                "contact_privacy":              "你填写的姓名、邮箱和消息会经 EmailJS 发送到站主邮箱。",
+                "contact_sending":              "正在发送…",
+                "contact_success":              "消息已发送。",
+                "contact_error":                "消息未能发送，请稍后再试。",
 
                 "send_message_contact":         "发送信息"
         },

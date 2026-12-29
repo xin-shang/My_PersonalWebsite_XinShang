@@ -289,25 +289,80 @@ if (window.isDataLoaded) {
 
 /**
  * 内容 - 邮件 - 发送消息
+ * 2.0 继续使用 EmailJS，不自建发信接口。
 */
 const contactFrom = document.getElementById('contact-form'),
-        contactMessage = document.getElementById('contact-message');
+        contactMessage = document.getElementById('contact-message'),
+        contactButton = contactFrom ? contactFrom.querySelector('.contact__button') : null;
+
+let contactSending = false;
+let contactStatusKey = '';
+
+function contactText(key, fallback) {
+        return (window.languageData && window.languageData.main && window.languageData.main[key]) || fallback;
+}
+
+function showContactStatus(key) {
+        contactStatusKey = key || '';
+        if (!contactMessage) {
+                return;
+        }
+        if (!contactStatusKey) {
+                contactMessage.textContent = '';
+                return;
+        }
+        const fallback = {
+                contact_sending: 'Sending...',
+                contact_success: 'Message sent.',
+                contact_error: 'Message could not be sent. Please try again later.'
+        };
+        contactMessage.textContent = contactText(contactStatusKey, fallback[contactStatusKey] || '');
+}
+
+function setContactSending(sending) {
+        contactSending = sending;
+        if (contactButton) {
+                contactButton.disabled = sending;
+        }
+}
 
 const sendEmail = (e) => {
         e.preventDefault();     // 阻止事件的默认行为，阻止表单提交到URL
 
-        // serviceID - templateID - #form - publicKey
+        if (!contactFrom || contactSending) {
+                return;
+        }
+
+        if (!contactFrom.checkValidity()) {
+                contactFrom.reportValidity();
+                return;
+        }
+
+        setContactSending(true);
+        showContactStatus('contact_sending');
+
+        // 继续使用现有 EmailJS 服务，不新增自有发信后端
         emailjs.sendForm('service_rlixuu7', 'template_jt886hn', '#contact-form', 'V6FBN_0TTq3qaYc3F')
         .then(() => {
-                contactMessage.textContent = 'Message sent successfully';               // 显示已发送消息
+                contactFrom.reset();
+                showContactStatus('contact_success');
         }, () => {
-                contactMessage.textContent = 'Message not sent (service error)';        // 显示未发送消息
+                showContactStatus('contact_error');
         })
+        .finally(() => {
+                setContactSending(false);
+        });
 }
 
 if (contactFrom) {
         contactFrom.addEventListener('submit', sendEmail);
 }
+
+document.addEventListener('languageApplied', () => {
+        if (contactStatusKey) {
+                showContactStatus(contactStatusKey);
+        }
+});
 
 
 

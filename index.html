@@ -8,13 +8,17 @@
         <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon"/>
         <!-- 图标库 -->
         <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet"/>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"/>
         <script src="assets/js/theme-config.js"></script>
         <!-- CSS -->
         <link rel="stylesheet" href="assets/css/styles.css"/>
 
         <link rel="stylesheet" href="assets/css/swiper-bundle.min.css"/>
 
-        <title>Xin Shang Website</title>
+        <meta name="description" content="I'm a programmer and project developer passionate about creating innovative and impactful solutions. Explore my work and let's connect!"/>
+        <title>Xin Shang | Personal Website</title>
         <script>
                 try {
                         var savedLang = localStorage.getItem('lang');
@@ -206,7 +210,7 @@
                                                 </div>
                 
                                                 <div class="home__image">
-                                                        <svg class="home__blob" viewBox="0 0 550 591" xmlns="http://www.w3.org/2000/svg">
+                                                        <svg class="home__blob" viewBox="0 0 550 591" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xin Shang">
                                                                 <mask id="maskBlob" mask-type="alpha">
                                                                         <path d="M263 47.1782C270.426 42.891 279.574 42.891 287 47.1782L501.157 
                                                                         170.822C508.583 175.109 513.157 183.032 513.157 191.606V438.894C513.157 
@@ -274,7 +278,7 @@
 
                                 <div class="introduce__me">
                                         <div class="introduce__image">
-                                                <svg class="introduce__blob" viewBox="0 0 550 592" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <svg class="introduce__blob" viewBox="0 0 550 592" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xin Shang">
                                                         <mask id="maskBorder" mask-type="alpha">
                                                                 <path d="M263 48.1782C270.426 43.891 279.574 43.891 287 48.1782L501.157 
                                                                 171.822C508.583 176.109 513.157 184.032 513.157 192.606V439.894C513.157 
@@ -508,9 +512,9 @@
         </footer>
 
         <!-- 一键向上 -->
-        <a href="#" class="scroll__up" id="scroll-up">
-                <i class="ri-arrow-up-line"></i>
-        </a>
+        <button type="button" class="scroll__up" id="scroll-up" aria-label="Back to top" data-aria-key="scroll_up" data-section="header">
+                <i class="ri-arrow-up-line" aria-hidden="true"></i>
+        </button>
 
         
         <!-- JS -->

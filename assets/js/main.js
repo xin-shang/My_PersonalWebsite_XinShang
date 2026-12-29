@@ -460,7 +460,7 @@ window.addEventListener('scroll', scrollUp);
 const scrollToTopButton = document.getElementById('scroll-up');
 if (scrollToTopButton) {
         scrollToTopButton.addEventListener('click', function(e) {
-                e.preventDefault();             // 阻止链接默认行为 (不进行跳转)
+                e.preventDefault();
 
                 window.scrollTo({
                         top: 0,                 // 目标位置（页面顶部）

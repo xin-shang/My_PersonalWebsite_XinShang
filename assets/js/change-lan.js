@@ -64,6 +64,7 @@ function updateLanguageFiles(data) {
                 languageData.main.introduce_description = textOf(profile.introduce, lang);
                 window.languageData = languageData;
                 mappingPage(languageData);
+                updateHomeShareMeta(data, lang);
                 document.dispatchEvent(new CustomEvent('languageApplied'));
         });
 }
@@ -79,6 +80,29 @@ function switchLanguage(lang) {
                         updateLanguageFiles(articleData);
                 }
         });
+}
+
+function updateHomeShareMeta(data, lang) {
+        if (!document.getElementById('home')) {
+                return;
+        }
+
+        const profile = (data && data.profile) || {};
+        const name = textOf(profile.name, lang);
+        const summary = textOf(profile.summary, lang);
+        const siteLabel = lang === 'zh' ? '个人网站' : 'Personal Website';
+
+        if (name) {
+                document.title = `${name} | ${siteLabel}`;
+        }
+
+        let description = document.querySelector('meta[name="description"]');
+        if (!description) {
+                description = document.createElement('meta');
+                description.setAttribute('name', 'description');
+                document.head.appendChild(description);
+        }
+        description.setAttribute('content', summary || name || '');
 }
 
 function mappingPage(languageData) {

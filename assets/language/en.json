@@ -26,7 +26,8 @@
                 "setting_open":         "Open settings",
                 "setting_close":        "Close settings",
                 "menu_open":            "Open menu",
-                "menu_close":           "Close menu"
+                "menu_close":           "Close menu",
+                "scroll_up":            "Back to top"
         },
 
         "main" : {

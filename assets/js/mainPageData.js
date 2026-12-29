@@ -132,9 +132,15 @@ async function homeContent(data) {
         updateItem('home-article-num', String(countItems(publishedPosts(data))));
 
         const avatar = profile.avatar;
+        const avatarAlt = textOf(profile.name, lang) || 'Xin Shang';
         if (avatar) {
                 document.querySelectorAll('#imageBlob, #imageBorder').forEach((image) => {
                         image.setAttribute('href', avatar);
+                        image.setAttribute('aria-label', avatarAlt);
+                        const svg = image.closest('svg');
+                        if (svg) {
+                                svg.setAttribute('aria-label', avatarAlt);
+                        }
                 });
         }
 }
@@ -478,8 +484,7 @@ async function updateItem_local(fatherId, elementId, content) {
 }
 
 async function updateTagList(hrefName, tagClass, tagName, tagList) {
-        var tagItem = document.createElement('a');
-        tagItem.href = hrefName;
+        var tagItem = document.createElement('span');
         tagItem.className = tagClass;
         tagItem.textContent = tagName;
         tagList.appendChild(tagItem);
@@ -591,8 +596,7 @@ function createRecentItem(post, index) {
         const tagListDiv = document.createElement('div');
         tagListDiv.className = 'concent__tag_list';
         uniqueTagTexts(post.tags, lang).forEach((tag) => {
-                const tagA = document.createElement('a');
-                tagA.href = '#';
+                const tagA = document.createElement('span');
                 tagA.className = 'concent__tag_item';
                 tagA.textContent = tag;
                 tagListDiv.appendChild(tagA);

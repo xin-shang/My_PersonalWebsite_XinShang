@@ -3,14 +3,17 @@
 <head>
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <meta name="description" content=""/>
+        <meta name="description" content="This mobile app is currently in use. It is the mobile client of the club management system, deployed to the user's cloud server after testing."/>
 
         <link rel="shortcut icon" href="../assets/img/favicon.png" type="image/x-icon"/>
         <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet"/>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"/>
         <script src="../assets/js/theme-config.js"></script>
         <link rel="stylesheet" href="../assets/css/styles.css"/>
 
-        <title>Xin Shang Website</title>
+        <title>Club Management App | Xin Shang</title>
         <script>
                 try {
                         var savedLang = localStorage.getItem('lang');
@@ -111,7 +114,7 @@
                                 <h3 class="section__subtitle" data-key="section_subtitle-projects" data-section="main">My Projects</h3>
                                 <h1 class="section__title" id="project-detail-title"></h1>
                                 <p class="project-detail__time" id="project-detail-time"></p>
-                                <img src="" alt="" class="project-detail__cover" id="project-detail-cover"/>
+                                <img src="" alt="Club Management App" class="project-detail__cover" id="project-detail-cover"/>
                                 <p class="project-detail__summary" id="project-detail-summary"></p>
                                 <div class="project-detail__body" id="project-detail-body"></div>
                                 <div class="project-detail__tags" id="project-detail-tags"></div>
@@ -144,9 +147,9 @@
                 </div>
         </footer>
 
-        <a href="#" class="scroll__up" id="scroll-up">
-                <i class="ri-arrow-up-line"></i>
-        </a>
+        <button type="button" class="scroll__up" id="scroll-up" aria-label="Back to top" data-aria-key="scroll_up" data-section="header">
+                <i class="ri-arrow-up-line" aria-hidden="true"></i>
+        </button>
 
         <script src="../assets/js/globalData.js"></script>
         <script src="../assets/js/projectDetail.js" type="module"></script>

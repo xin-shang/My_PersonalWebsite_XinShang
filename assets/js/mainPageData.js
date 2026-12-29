@@ -203,9 +203,40 @@ async function recentContent(data) {
 /**
  * 介绍数据
 */
+function renderCvButton(profile) {
+        const parent = document.querySelector('.introduce__me');
+        const existing = document.getElementById('introduce-download');
+        const path = textOf(profile && profile.cv, currentLang()).trim();
+
+        if (!parent || !path) {
+                existing?.remove();
+                return;
+        }
+
+        const button = existing || document.createElement('a');
+        button.id = 'introduce-download';
+        button.className = 'button download__but';
+        button.href = assetUrl(path);
+        button.target = '_blank';
+        button.rel = 'noopener noreferrer';
+        button.dataset.key = 'introduce_download';
+        button.dataset.section = 'main';
+        button.textContent = window.languageData?.main?.introduce_download || 'Download CV';
+
+        if (!existing) {
+                const description = document.getElementById('introduce-description');
+                if (description) {
+                        description.insertAdjacentElement('afterend', button);
+                } else {
+                        parent.appendChild(button);
+                }
+        }
+}
+
 async function introduceContent(data) {
         const lang = currentLang();
         updateItem('introduce-description', textOf(data.profile && data.profile.introduce, lang));
+        renderCvButton(data.profile);
 
         clearList('education_content-list');
         clearList('job_content-list');

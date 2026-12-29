@@ -25,7 +25,10 @@
                         "en": "I'm Shang Xin, a graduate from the University of South Australia with a Bachelor's in Information Technology, specializing in Mobile Application Development. Passionate about crafting innovative mobile solutions."
                 },
                 "avatar": "assets/img/about.png",
-                "cv": "",
+                "cv": {
+                        "zh": "assets/cv/shangxin-resume-2026.zh.pdf",
+                        "en": "assets/cv/shangxin-resume-2026.en.pdf"
+                },
                 "email": "shangxin1227@gmail.com",
                 "copyright": {
                         "zh": "尚鑫 (XinShang). All rights reserved",

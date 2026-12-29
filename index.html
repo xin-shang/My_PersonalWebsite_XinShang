@@ -8,6 +8,7 @@
         <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon"/>
         <!-- 图标库 -->
         <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet"/>
+        <script src="assets/js/theme-config.js"></script>
         <!-- CSS -->
         <link rel="stylesheet" href="assets/css/styles.css"/>
 
@@ -135,16 +136,15 @@
                                         </button>
                                 </div>
                         </div>
-                        <!-- 主题切换 暂时不写-->
                         <div class="setting__item">
                                 <p class="setting__name" data-key="setting_theme" data-section="header">
                                         Theme
                                 </p>
                                 <div class="two__button">
-                                        <button class="language__item-box left__but">
+                                        <button class="language__item-box left__but" id="night_btn" data-key="theme_night" data-section="header">
                                                 Night
                                         </button>
-                                        <button class="language__item-box right__but">
+                                        <button class="language__item-box right__but" id="light_btn" data-key="theme_light" data-section="header">
                                                 Light
                                         </button>
                                 </div>
@@ -506,6 +506,7 @@
         <script src="assets/js/tool/swiper-bundle.min.js"></script>
         <script src="assets/js/tool/mixitup.min.js"></script>
         <script src="assets/js/tool/email.min.js"></script>
+        <script src="assets/js/theme.js"></script>
         <script src="assets/js/main.js"></script>
 </body>
 </html>

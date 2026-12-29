@@ -15,6 +15,8 @@
 
                 "setting_lang":         "Language",
                 "setting_theme":        "Theme",
+                "theme_night":          "Night",
+                "theme_light":          "Light",
                 "search_placeholder":   "Search projects and articles",
                 "search_empty":         "No matching projects or articles.",
                 "search_type_project":  "Project",

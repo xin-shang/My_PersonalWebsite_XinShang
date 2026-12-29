@@ -15,6 +15,8 @@
                 
                 "setting_lang":         "语言切换",
                 "setting_theme":        "主题切换",
+                "theme_night":          "暗色",
+                "theme_light":          "浅色",
                 "search_placeholder":   "搜索项目和文章",
                 "search_empty":         "没有找到相关的项目或文章。",
                 "search_type_project":  "项目",

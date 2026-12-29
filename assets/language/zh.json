@@ -26,8 +26,8 @@
                 "home_prompt-projects":         "项目量",
                 "home_prompt-articles":         "文章量",
 
-                "home_recent-activity":         "近期活动",
-                "home_recent-nothing":          "很遗憾，这个月什么也没写。",
+                "home_recent-activity":         "近期",
+                "home_recent-nothing":          "暂时还没有文章。",
                 "home_concent_detail":          "阅读文章",
 
                 "section_subtitle-introduce":   "关于我",
@@ -57,6 +57,12 @@
 
                 "section_subtitle-blogs":       "我的日志",
                 "section_title-blogs":          "文章和记录",
+                "post_category_all":            "全部",
+                "post_category_tools":          "工具",
+                "post_year_all":                "全部年份",
+                "post_back":                    "返回文章列表",
+                "post_missing":                 "没有找到这篇文章。",
+                "blogs_empty":                  "暂时还没有文章。",
 
                 "section_subtitle-contact":     "联系我",
                 "section_title-contact":        "取得联系",

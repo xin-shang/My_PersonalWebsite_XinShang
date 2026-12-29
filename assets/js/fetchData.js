@@ -8,7 +8,7 @@ let templatesPromise;
 const languageDataPromises = {};
 
 export function siteRoot() {
-        return /\/projects\/[^/]+$/.test(window.location.pathname) ? '../' : '';
+        return /\/(projects|posts)\/[^/]+$/.test(window.location.pathname) ? '../' : '';
 }
 
 export function assetUrl(path) {

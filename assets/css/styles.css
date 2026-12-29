@@ -1026,9 +1026,24 @@ input[type="search"]::-webkit-search-cancel-button {
         transition: color .4s;
 }
 
+.concent__title-link {
+        color: inherit;
+}
+
 /* 模版 - 内容块 - 标题 - 鼠标放置 */
-.concent__title:hover {
+.concent__title:hover,
+.concent__title-link:hover {
         text-shadow: 0 12px 24px hsla(var(--first-hue), 100%, 40%, .7);
+}
+
+.blogs__year-filters {
+        padding-top: 0;
+}
+
+.blogs__empty {
+        color: var(--text-color);
+        text-align: center;
+        padding: 1.5rem 0;
 }
 
 /* 模版 - 内容块 - 标签水平列 */
@@ -1725,6 +1740,21 @@ input[type="search"]::-webkit-search-cancel-button {
 
 
 /* 项目详情页：沿用主页版心、标题和按钮 */
+.project-detail .content {
+        min-width: 0;
+}
+
+.project-detail .content > * {
+        min-width: 0;
+        max-width: 100%;
+}
+
+.project-detail .section__title,
+.project-detail__summary,
+.project-detail__body {
+        overflow-wrap: anywhere;
+}
+
 .project-detail__back {
         display: inline-block;
         color: var(--first-color);
@@ -1760,18 +1790,70 @@ input[type="search"]::-webkit-search-cancel-button {
 
 .project-detail__body h1,
 .project-detail__body h2,
-.project-detail__body h3 {
+.project-detail__body h3,
+.project-detail__body h4,
+.project-detail__body h5,
+.project-detail__body h6 {
         color: var(--title-color);
         margin: 1.25rem 0 .75rem;
 }
 
 .project-detail__body p,
-.project-detail__body ul {
+.project-detail__body ul,
+.project-detail__body ol,
+.project-detail__body blockquote,
+.project-detail__body table {
         margin-bottom: .85rem;
 }
 
-.project-detail__body ul {
+.project-detail__body ul,
+.project-detail__body ol {
         padding-left: 1.25rem;
+}
+
+.project-detail__body a {
+        color: var(--first-color);
+}
+
+.project-detail__body img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 1rem auto;
+}
+
+.project-detail__body blockquote {
+        border-left: 3px solid var(--first-color);
+        padding-left: 1rem;
+        color: var(--text-color);
+}
+
+.project-detail__body table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        border-collapse: collapse;
+}
+
+.project-detail__body th,
+.project-detail__body td {
+        border: 1px solid var(--text-color-light);
+        padding: .5rem .75rem;
+        text-align: left;
+}
+
+.project-detail__body hr {
+        border: 0;
+        border-top: 1px solid var(--text-color-light);
+        margin: 1.25rem 0;
+}
+
+.post-detail__category {
+        text-align: center;
+        color: var(--first-color);
+        font-weight: var(--font-medium);
+        margin-bottom: 1.25rem;
 }
 
 .project-detail__body code {
@@ -1781,6 +1863,7 @@ input[type="search"]::-webkit-search-cancel-button {
 
 .project-detail__body pre {
         overflow-x: auto;
+        max-width: 100%;
         background: var(--body-color-f);
         border-radius: .75rem;
         padding: 1rem;

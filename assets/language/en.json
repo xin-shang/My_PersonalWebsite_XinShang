@@ -26,8 +26,8 @@
                 "home_prompt-projects":         "Projects",
                 "home_prompt-articles":         "Articles",
 
-                "home_recent-activity":         "Recent Activities",
-                "home_recent-nothing":          "Unfortunately, I haven't written anything this month.",
+                "home_recent-activity":         "Recent",
+                "home_recent-nothing":          "There are no articles yet.",
                 "home_concent_detail":          "Read Article",
 
                 "section_subtitle-introduce":   "About Me",
@@ -57,6 +57,12 @@
 
                 "section_subtitle-blogs":       "My blogs",
                 "section_title-blogs":          "Articles & Record",
+                "post_category_all":            "All",
+                "post_category_tools":          "Tools",
+                "post_year_all":                "All years",
+                "post_back":                    "Back to Articles",
+                "post_missing":                 "This article could not be found.",
+                "blogs_empty":                  "There are no articles yet.",
 
                 "section_subtitle-contact":     "Contact Me",
                 "section_title-contact":        "Get In Touch",

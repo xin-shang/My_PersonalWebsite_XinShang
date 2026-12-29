@@ -1,4 +1,5 @@
-import { fetchArticleData, fetchTemplates, fetchLanguageData, assetUrl } from './fetchData.js';
+import { fetchArticleData, fetchTemplates, fetchLanguageData, fetchMarkdown, assetUrl } from './fetchData.js';
+import { parseMarkdownDocument } from './markdown.js';
 
 function currentLang() {
         return document.documentElement.lang === 'zh' ? 'zh' : 'en';
@@ -49,6 +50,19 @@ function isPlaceholderTitle(title) {
         return String(title || '').includes('标题要全显示');
 }
 
+function postArticlePath(post, lang = currentLang()) {
+        return textOf(post.article, lang);
+}
+
+function postHasBody(post) {
+        return Boolean(
+                (post._zhDoc && post._zhDoc.body) ||
+                (post._enDoc && post._enDoc.body) ||
+                textOf(post.body, 'zh') ||
+                textOf(post.body, 'en')
+        );
+}
+
 function isPublishablePost(post) {
         const titleZh = textOf(post.title, 'zh');
         const titleEn = textOf(post.title, 'en');
@@ -58,11 +72,36 @@ function isPublishablePost(post) {
         if (isPlaceholderTitle(titleZh) || isPlaceholderTitle(titleEn)) {
                 return false;
         }
-        return Boolean(textOf(post.body, 'zh') || textOf(post.body, 'en'));
+        return postHasBody(post);
 }
 
 function publishedPosts(data) {
         return (data.posts || []).filter(isPublishablePost);
+}
+
+function postYear(post) {
+        return String(post.date || '').slice(0, 4);
+}
+
+function categoryLabel(category) {
+        const key = `post_category_${category}`;
+        return window.languageData?.main?.[key] || category || '';
+}
+
+function postDetailUrl(post) {
+        return post.slug ? `posts/${post.slug}.html` : '';
+}
+
+async function hydratePosts(data) {
+        const posts = data.posts || [];
+        await Promise.all(posts.map(async (post) => {
+                const [zhSource, enSource] = await Promise.all([
+                        fetchMarkdown(postArticlePath(post, 'zh')),
+                        fetchMarkdown(postArticlePath(post, 'en'))
+                ]);
+                post._zhDoc = parseMarkdownDocument(zhSource);
+                post._enDoc = parseMarkdownDocument(enSource);
+        }));
 }
 
 function clearList(elementId) {
@@ -289,13 +328,67 @@ async function projectsContent(data) {
         await Promise.all(promises);
 }
 
+function createFilterButton(label, filter, current) {
+        const button = document.createElement('span');
+        button.className = 'project__item';
+        button.dataset.filter = filter;
+        button.textContent = label;
+        if (current) {
+                button.classList.add('active-project');
+        }
+        button.setAttribute('aria-current', current ? 'true' : 'false');
+        return button;
+}
+
+function renderBlogFilters(posts) {
+        const categoryBox = document.getElementById('blogs_filters');
+        const yearBox = document.getElementById('blogs_year_filters');
+        if (!categoryBox || !yearBox) {
+                return;
+        }
+
+        categoryBox.innerHTML = '';
+        yearBox.innerHTML = '';
+
+        if (!posts.length) {
+                return;
+        }
+
+        const allLabel = window.languageData?.main?.post_category_all || 'All';
+        const allYearsLabel = window.languageData?.main?.post_year_all || 'All years';
+        categoryBox.appendChild(createFilterButton(allLabel, 'all', true));
+        yearBox.appendChild(createFilterButton(allYearsLabel, 'all', true));
+
+        [...new Set(posts.map((post) => post.category).filter(Boolean))]
+                .sort()
+                .forEach((category) => {
+                        categoryBox.appendChild(createFilterButton(categoryLabel(category), `.cat-${category}`, false));
+                });
+
+        [...new Set(posts.map(postYear).filter(Boolean))]
+                .sort((a, b) => b.localeCompare(a))
+                .forEach((year) => {
+                        yearBox.appendChild(createFilterButton(year, `.year-${year}`, false));
+                });
+}
+
 /**
  * 博客数据
 */
 async function blogContent(data) {
         const lang = currentLang();
-        const posts = publishedPosts(data);
+        const posts = [...publishedPosts(data)]
+                .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
         clearList('blogs_list');
+        renderBlogFilters(posts);
+
+        if (!posts.length) {
+                const empty = document.createElement('p');
+                empty.className = 'blogs__empty';
+                empty.textContent = window.languageData?.main?.blogs_empty || '';
+                document.getElementById('blogs_list')?.appendChild(empty);
+                return;
+        }
 
         for (const [index, item] of posts.entries()) {
                 await addTemplate('#blog_box', 'blogs_list', '.blog__item', 'blog_item', index);
@@ -303,9 +396,33 @@ async function blogContent(data) {
                 const blogItem = document.getElementById('blogs_list')
                                                 .querySelector(`#blog_item-${index}`);
 
-                updateItem_local(blogItem, '.category__name', item.category);
+                const category = item.category || 'other';
+                const year = postYear(item);
+                blogItem.classList.add(`cat-${category}`);
+                if (year) {
+                        blogItem.classList.add(`year-${year}`);
+                }
+                blogItem.dataset.category = category;
+                blogItem.dataset.year = year;
+
+                const detailUrl = postDetailUrl(item);
+                const titleLink = blogItem.querySelector('.concent__title-link');
+                const readLink = blogItem.querySelector('.concent__detail');
+                if (titleLink && detailUrl) {
+                        titleLink.href = detailUrl;
+                        titleLink.textContent = textOf(item.title, lang);
+                }
+                if (readLink && detailUrl) {
+                        readLink.href = detailUrl;
+                }
+
+                const categoryLink = blogItem.querySelector('.concent__category');
+                if (categoryLink) {
+                        categoryLink.href = '#blogs';
+                }
+
+                updateItem_local(blogItem, '.category__name', categoryLabel(category));
                 updateItem_local(blogItem, '.concent__date', item.date);
-                updateItem_local(blogItem, '.concent__title', textOf(item.title, lang));
 
                 const tagList = blogItem.querySelector('.concent__tag_list');
                 uniqueTagTexts(item.tags, lang).forEach((tag) => {
@@ -415,7 +532,7 @@ function createRecentItem(post, index) {
 
         const categoryName = document.createElement('p');
         categoryName.className = 'category__name';
-        categoryName.textContent = post.category || '';
+        categoryName.textContent = categoryLabel(post.category);
 
         const rightBracket = document.createElement('i');
         rightBracket.className = 'angle_bracket right_one ri-arrow-right-wide-line';
@@ -433,7 +550,11 @@ function createRecentItem(post, index) {
 
         const titleH3 = document.createElement('h3');
         titleH3.className = 'concent__title';
-        titleH3.textContent = textOf(post.title, lang);
+        const titleLink = document.createElement('a');
+        titleLink.className = 'concent__title-link';
+        titleLink.href = postDetailUrl(post) || '#blogs';
+        titleLink.textContent = textOf(post.title, lang);
+        titleH3.appendChild(titleLink);
 
         const tagListDiv = document.createElement('div');
         tagListDiv.className = 'concent__tag_list';
@@ -452,8 +573,8 @@ function createRecentItem(post, index) {
         return blogItem;
 }
 
-function setUpLinkWork() {
-        const linkWork = document.querySelectorAll('#project_filters .project__item');
+function setUpLinkWork(selector = '#project_filters .project__item') {
+        const linkWork = document.querySelectorAll(selector);
 
         function markCurrent(current) {
                 linkWork.forEach((item) => {
@@ -471,7 +592,16 @@ function setUpLinkWork() {
         });
 }
 
+function resetFilterGroup(selector) {
+        document.querySelectorAll(selector).forEach((item, index) => {
+                const isAll = index === 0;
+                item.classList.toggle('active-project', isAll);
+                item.setAttribute('aria-current', isAll ? 'true' : 'false');
+        });
+}
+
 let projectMixer;
+let blogMixer;
 
 function initializeMixitup() {
         if (projectMixer) {
@@ -492,7 +622,51 @@ function initializeMixitup() {
         });
 }
 
+function initializeBlogMixitup() {
+        if (blogMixer) {
+                blogMixer.destroy();
+                blogMixer = null;
+        }
+
+        if (!document.querySelector('.blogs__list .blog__item')) {
+                return;
+        }
+
+        blogMixer = mixitup('.blogs__list', {
+                selectors: {
+                        target: '.blog__item'
+                },
+                load: {
+                        filter: 'all'
+                },
+                animation: {
+                        duration: 300
+                }
+        });
+}
+
+function bindBlogFilters() {
+        document.querySelectorAll('#blogs_filters .project__item').forEach((item) => {
+                item.addEventListener('click', () => {
+                        resetFilterGroup('#blogs_year_filters .project__item');
+                        if (blogMixer) {
+                                blogMixer.filter(item.dataset.filter || 'all');
+                        }
+                });
+        });
+
+        document.querySelectorAll('#blogs_year_filters .project__item').forEach((item) => {
+                item.addEventListener('click', () => {
+                        resetFilterGroup('#blogs_filters .project__item');
+                        if (blogMixer) {
+                                blogMixer.filter(item.dataset.filter || 'all');
+                        }
+                });
+        });
+}
+
 async function renderLists(data) {
+        await hydratePosts(data);
         renderProfileContent(data);
         await recentContent(data);
         await introduceContent(data);
@@ -500,7 +674,11 @@ async function renderLists(data) {
         await projectsContent(data);
         await blogContent(data);
         initializeMixitup();
+        initializeBlogMixitup();
         setUpLinkWork();
+        setUpLinkWork('#blogs_filters .project__item');
+        setUpLinkWork('#blogs_year_filters .project__item');
+        bindBlogFilters();
 }
 
 Promise.all([fetchArticleData(), fetchTemplates(), fetchLanguageData(currentLang())]).then(async ([data, templates, languageData]) => {

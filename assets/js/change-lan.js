@@ -82,13 +82,6 @@ function switchLanguage(lang) {
 }
 
 function mappingPage(languageData) {
-        const currentMonthIndex = new Date().getMonth();
-        const monthSpan = document.querySelector('.home__recent-month');
-
-        if (monthSpan) {
-                monthSpan.textContent = languageData.months[currentMonthIndex];
-        }
-
         document.querySelectorAll('[data-key]').forEach(el => {
                 const section = el.dataset.section;
                 const key = el.getAttribute('data-key');

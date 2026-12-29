@@ -14,7 +14,11 @@
                 "user_role":    "",
 
                 "setting_lang":         "Language",
-                "setting_theme":        "Theme"
+                "setting_theme":        "Theme",
+                "search_placeholder":   "Search projects and articles",
+                "search_empty":         "No matching projects or articles.",
+                "search_type_project":  "Project",
+                "search_type_post":     "Article"
         },
 
         "main" : {

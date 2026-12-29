@@ -109,9 +109,10 @@
         <div class="search" id="search">
                 <form action="" class="search__form">
                         <i class="ri-search-line search__icon"></i>
-                        <input type="search" placeholder="搜索 (Search)" class="search__input">
+                        <input type="search" placeholder="Search projects and articles" class="search__input" autocomplete="off">
                 </form>
                 <i class="ri-close-line search__close" id="search-close"></i>
+                <div class="search__results" id="search-results" hidden></div>
         </div>
 
         <!-- 用户 暂时不写 有登录之后再写 -->
@@ -480,6 +481,7 @@
         <script src="assets/js/globalData.js"></script>
         <script src="assets/js/mainPageData.js" type="module"></script>
         <script src="assets/js/change-lan.js" type="module"></script>
+        <script src="assets/js/search.js" type="module"></script>
         <script src="assets/js/tool/swiper-bundle.min.js"></script>
         <script src="assets/js/tool/mixitup.min.js"></script>
         <script src="assets/js/tool/email.min.js"></script>

@@ -61,6 +61,15 @@
 
                 "section_subtitle-blogs":       "我的日志",
                 "section_title-blogs":          "文章和记录",
+
+                "section_subtitle-timeline":    "我的时间线",
+                "section_title-timeline":       "学习、工作与项目",
+                "timeline_education_start":     "教育开始",
+                "timeline_education_end":       "教育结束",
+                "timeline_work_start":          "工作开始",
+                "timeline_work_end":            "工作结束",
+                "timeline_project":             "项目",
+                "timeline_empty":               "暂时还没有时间线内容。",
                 "post_category_all":            "全部",
                 "post_category_tools":          "工具",
                 "post_year_all":                "全部年份",

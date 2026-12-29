@@ -61,6 +61,15 @@
 
                 "section_subtitle-blogs":       "My blogs",
                 "section_title-blogs":          "Articles & Record",
+
+                "section_subtitle-timeline":    "My Timeline",
+                "section_title-timeline":       "Study, Work and Projects",
+                "timeline_education_start":     "Education start",
+                "timeline_education_end":       "Education end",
+                "timeline_work_start":          "Work start",
+                "timeline_work_end":            "Work end",
+                "timeline_project":             "Project",
+                "timeline_empty":               "There is no timeline content yet.",
                 "post_category_all":            "All",
                 "post_category_tools":          "Tools",
                 "post_year_all":                "All years",

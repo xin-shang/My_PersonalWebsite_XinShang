@@ -696,6 +696,115 @@ function bindBlogFilters() {
         });
 }
 
+function timelineTypeText(kind) {
+        const key = `timeline_${kind}`;
+        return window.languageData?.main?.[key] || kind;
+}
+
+function timelineDateValue(value) {
+        const text = String(value || '').trim();
+        if (!text) {
+                return '';
+        }
+        return text.length === 7 ? `${text}-01` : text;
+}
+
+function collectTimelineEvents(data) {
+        const lang = currentLang();
+        const events = [];
+
+        (data.experiences || []).forEach((item) => {
+                const title = textOf(item.org, lang) || textOf(item.title, lang);
+                if (!title) {
+                        return;
+                }
+
+                if (item.type === 'education' || item.type === 'work') {
+                        const prefix = item.type === 'education' ? 'education' : 'work';
+                        if (item.start) {
+                                events.push({
+                                        side: 'left',
+                                        kind: `${prefix}_start`,
+                                        date: item.start,
+                                        title
+                                });
+                        }
+                        if (item.end) {
+                                events.push({
+                                        side: 'left',
+                                        kind: `${prefix}_end`,
+                                        date: item.end,
+                                        title
+                                });
+                        }
+                }
+        });
+
+        (data.projects || []).forEach((project) => {
+                const title = textOf(project.name, lang);
+                if (!title || !project.time) {
+                        return;
+                }
+                events.push({
+                        side: 'right',
+                        kind: 'project',
+                        date: project.time,
+                        title
+                });
+        });
+
+        return events.sort((left, right) => timelineDateValue(right.date).localeCompare(timelineDateValue(left.date)));
+}
+
+function timelineContent(data) {
+        const list = document.getElementById('timeline_list');
+        if (!list) {
+                return;
+        }
+
+        list.innerHTML = '';
+        const events = collectTimelineEvents(data);
+
+        if (!events.length) {
+                const empty = document.createElement('p');
+                empty.className = 'timeline__empty';
+                empty.textContent = window.languageData?.main?.timeline_empty || '';
+                list.appendChild(empty);
+                return;
+        }
+
+        events.forEach((event) => {
+                const item = document.createElement('article');
+                item.className = `timeline__item timeline__item--${event.side}`;
+
+                const card = document.createElement('div');
+                card.className = 'timeline__card';
+
+                const date = document.createElement('span');
+                date.className = 'timeline__date';
+                date.textContent = event.date;
+
+                const title = document.createElement('h2');
+                title.className = 'timeline__title';
+                title.textContent = event.title;
+
+                const type = document.createElement('span');
+                type.className = 'timeline__type';
+                type.textContent = timelineTypeText(event.kind);
+
+                const dot = document.createElement('span');
+                dot.className = 'timeline__dot';
+                dot.setAttribute('aria-hidden', 'true');
+
+                card.appendChild(date);
+                card.appendChild(title);
+                card.appendChild(type);
+                item.appendChild(card);
+                item.appendChild(dot);
+                list.appendChild(item);
+        });
+}
+
 async function renderLists(data) {
         await hydratePosts(data);
         renderProfileContent(data);
@@ -704,6 +813,7 @@ async function renderLists(data) {
         await skillsContent(data);
         await projectsContent(data);
         await blogContent(data);
+        timelineContent(data);
         initializeMixitup();
         initializeBlogMixitup();
         setUpLinkWork();

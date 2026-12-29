@@ -1,4 +1,4 @@
-import { fetchArticleData, fetchTemplates, fetchLanguageData } from './fetchData.js';
+import { fetchArticleData, fetchTemplates, fetchLanguageData, assetUrl } from './fetchData.js';
 
 function currentLang() {
         return document.documentElement.lang === 'zh' ? 'zh' : 'en';
@@ -247,20 +247,40 @@ async function projectsContent(data) {
                         const projectItem = document.getElementById('projects_card-list')
                                                         .querySelector(`#project-card-${index}`);
 
-                        projectItem.classList.add(item.category);
+                        const category = item.category || 'other';
+                        projectItem.classList.add(category);
+                        projectItem.dataset.category = category;
+
+                        const detailLink = projectItem.querySelector('.project__click');
+                        if (detailLink && item.slug) {
+                                detailLink.href = `projects/${item.slug}.html`;
+                        }
 
                         updateItem_local(projectItem, '.project__name', textOf(item.name, lang));
                         updateItem_local(projectItem, '.project__time', item.time);
                         updateItem_local(projectItem, '.project__detail', textOf(item.summary, lang));
 
                         const image = projectItem.querySelector('.project__img');
-                        image.src = item.cover;
+                        image.src = assetUrl(item.cover);
                         image.alt = textOf(item.alt, lang) || textOf(item.name, lang);
 
                         const tagList = projectItem.querySelector('.project__tag_list');
                         uniqueTagTexts(item.tags, lang).forEach((tag) => {
                                 updateTagList('#', 'concent__tag_item', tag, tagList);
                         });
+
+                        const externalLink = projectItem.querySelector('.project__external');
+                        if (externalLink) {
+                                if (item.url) {
+                                        externalLink.hidden = false;
+                                        externalLink.href = item.url;
+                                        externalLink.target = '_blank';
+                                        externalLink.rel = 'noopener noreferrer';
+                                } else {
+                                        externalLink.hidden = true;
+                                        externalLink.removeAttribute('href');
+                                }
+                        }
                 });
 
                 promises.push(promise);
@@ -433,14 +453,22 @@ function createRecentItem(post, index) {
 }
 
 function setUpLinkWork() {
-        const linkWork = document.querySelectorAll('.project__item');
+        const linkWork = document.querySelectorAll('#project_filters .project__item');
 
-        function activeWork() {
-                linkWork.forEach(l => l.classList.remove('active-project'));
-                this.classList.add('active-project');
+        function markCurrent(current) {
+                linkWork.forEach((item) => {
+                        const isCurrent = item === current;
+                        item.classList.toggle('active-project', isCurrent);
+                        item.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+                });
         }
 
-        linkWork.forEach(l => l.addEventListener('click', activeWork));
+        linkWork.forEach((item) => {
+                item.setAttribute('aria-current', item.classList.contains('active-project') ? 'true' : 'false');
+                item.addEventListener('click', function () {
+                        markCurrent(this);
+                });
+        });
 }
 
 let projectMixer;
@@ -454,6 +482,9 @@ function initializeMixitup() {
         projectMixer = mixitup('.projects__card-list', {
                 selectors: {
                         target: '.project__card'
+                },
+                load: {
+                        filter: 'all'
                 },
                 animation: {
                         duration: 300

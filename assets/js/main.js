@@ -5,13 +5,17 @@ const search = document.getElementById('search'),
         searchBtn = document.getElementById('search-button'),
         searchClose = document.getElementById('search-close');
 
-searchBtn.addEventListener('click', () => {
-        search.classList.add('show-search');
-});
+if (searchBtn && search) {
+        searchBtn.addEventListener('click', () => {
+                search.classList.add('show-search');
+        });
+}
 
-searchClose.addEventListener('click', () => {
-        search.classList.remove('show-search');
-});
+if (searchClose && search) {
+        searchClose.addEventListener('click', () => {
+                search.classList.remove('show-search');
+        });
+}
 
 
 /**
@@ -21,13 +25,17 @@ const setting = document.getElementById('sitting'),
         settingBtn = document.getElementById('setting-button'),
         settingClose = document.getElementById('setting-close');
 
-settingBtn.addEventListener('click', () => {
-        setting.classList.add('show-search');
-});
+if (settingBtn && setting) {
+        settingBtn.addEventListener('click', () => {
+                setting.classList.add('show-search');
+        });
+}
 
-settingClose.addEventListener('click', () => {
-        setting.classList.remove('show-search');
-});
+if (settingClose && setting) {
+        settingClose.addEventListener('click', () => {
+                setting.classList.remove('show-search');
+        });
+}
 
 
 /**
@@ -57,6 +65,9 @@ if(navClose) {
 */ 
 function blurHeader() {
         const header = document.getElementById('header');
+        if (!header) {
+                return;
+        }
         window.scrollY >= 50    ? header.classList.add('blur-header') 
                                 : header.classList.remove('blur-header');
 }
@@ -133,7 +144,9 @@ const sendEmail = (e) => {
         })
 }
 
-contactFrom.addEventListener('submit', sendEmail);
+if (contactFrom) {
+        contactFrom.addEventListener('submit', sendEmail);
+}
 
 
 
@@ -143,7 +156,7 @@ contactFrom.addEventListener('submit', sendEmail);
 */ 
 document.addEventListener('click', function(e) {
         // 检查点击事件的目标是否为菜单或菜单图标的一个子元素  // 并且菜单是显示的
-        if (!navMenu.contains(e.target) && !navMenuIcon.contains(e.target) && navMenu.classList.contains('show__menu')) {
+        if (navMenu && navMenuIcon && !navMenu.contains(e.target) && !navMenuIcon.contains(e.target) && navMenu.classList.contains('show__menu')) {
                 navMenu.classList.remove('show__menu');         // 如果不是，移除show__menu类，以隐藏菜单
         }
 });
@@ -163,12 +176,20 @@ document.addEventListener('DOMContentLoaded', function() {
         
                 navLinks.forEach(link => {
                         link.addEventListener('click', function(e) {
+                                const href = this.getAttribute('href') || '';
+                                const hashIndex = href.indexOf('#');
+                                if (hashIndex === -1) {
+                                        return;
+                                }
+
+                                const target = document.querySelector(href.slice(hashIndex));
+                                if (!target) {
+                                        return;
+                                }
+
                                 e.preventDefault(); // 阻止默认点击事件
-                                const href = this.getAttribute('href');
-                                const offsetTop = document.querySelector(href).offsetTop;
-                
                                 window.scroll({
-                                        top: offsetTop,
+                                        top: target.offsetTop,
                                         behavior: "smooth"
                                 });
                         });
@@ -184,10 +205,15 @@ document.addEventListener('DOMContentLoaded', function() {
                         sectionTop = current.offsetTop - 50, // 根据实际情况调整，考虑导航栏高度
                         sectionId = current.getAttribute('id');
         
+                        const navLink = document.querySelector('.nav__menu a[href*="' + sectionId + '"]');
+                        if (!navLink) {
+                                return;
+                        }
+
                         if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                                document.querySelector('.nav__menu a[href*="' + sectionId + '"]').classList.add('active-link');
+                                navLink.classList.add('active-link');
                         } else {
-                                document.querySelector('.nav__menu a[href*="' + sectionId + '"]').classList.remove('active-link');
+                                navLink.classList.remove('active-link');
                         }
                 });
         };
@@ -203,6 +229,9 @@ document.addEventListener('DOMContentLoaded', function() {
 */
 function scrollUp() {
         const scrollUp = document.getElementById('scroll-up');
+        if (!scrollUp) {
+                return;
+        }
         window.scrollY >= 350   ? scrollUp.classList.add('show__scroll') 
                                 : scrollUp.classList.remove('show__scroll');
 }
@@ -213,14 +242,16 @@ window.addEventListener('scroll', scrollUp);
  * 
 */
 const scrollToTopButton = document.getElementById('scroll-up');
-scrollToTopButton.addEventListener('click', function(e) {
-        e.preventDefault();             // 阻止链接默认行为 (不进行跳转)
+if (scrollToTopButton) {
+        scrollToTopButton.addEventListener('click', function(e) {
+                e.preventDefault();             // 阻止链接默认行为 (不进行跳转)
 
-        window.scrollTo({
-                top: 0,                 // 目标位置（页面顶部）
-                behavior: 'smooth'      // 指定滚动行为为“平滑滚动”
+                window.scrollTo({
+                        top: 0,                 // 目标位置（页面顶部）
+                        behavior: 'smooth'      // 指定滚动行为为“平滑滚动”
+                });
         });
-});
+}
 
 
 

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="description" content=""/>
+
+        <link rel="shortcut icon" href="../assets/img/favicon.png" type="image/x-icon"/>
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="../assets/css/styles.css"/>
+
+        <title>Xin Shang Website</title>
+        <script>
+                try {
+                        var savedLang = localStorage.getItem('lang');
+                        if (savedLang === 'zh' || savedLang === 'en') {
+                                document.documentElement.lang = savedLang;
+                        }
+                } catch (error) {}
+        </script>
+</head>
+
+<body data-project-slug="maoxuan-notes">
+        <header class="header" id="header">
+                <nav class="nav container">
+                        <div class="nav__menu" id="nav-menu">
+                                <ul class="nav__list">
+                                        <li class="nav__item">
+                                                <a href="../index.html#home" class="nav__link" data-key="home" data-section="header">Home</a>
+                                        </li>
+                                        <li class="nav__item">
+                                                <a href="../index.html#introduce" class="nav__link" data-key="introduce" data-section="header">Introduce</a>
+                                        </li>
+                                        <li class="nav__item">
+                                                <a href="../index.html#skills" class="nav__link" data-key="skills" data-section="header">Skills</a>
+                                        </li>
+                                        <li class="nav__item">
+                                                <a href="../index.html#projects" class="nav__link active-link" data-key="projects" data-section="header">Projects</a>
+                                        </li>
+                                        <li class="nav__item">
+                                                <a href="../index.html#blogs" class="nav__link" data-key="blogs" data-section="header">Blogs</a>
+                                        </li>
+                                        <li class="nav__item">
+                                                <a href="../index.html#timeline" class="nav__link" data-key="timeline" data-section="header">Timeline</a>
+                                        </li>
+                                        <li class="nav__item">
+                                                <a href="../index.html#contact" class="nav__link" data-key="contact" data-section="header">Contact</a>
+                                        </li>
+                                </ul>
+                                <div class="nav__close" id="nav-close">
+                                        <i class="ri-close-line"></i>
+                                </div>
+                        </div>
+
+                        <div class="nav__icon-list">
+                                <div class="nav__search-icon" id="search-button">
+                                        <i class="ri-search-line"></i>
+                                </div>
+                                <div class="nav__user-icon" id="uesr-button">
+                                        <i class="ri-user-line"></i>
+                                </div>
+                                <div class="nav__user-icon" id="setting-button">
+                                        <i class="ri-settings-3-line"></i>
+                                </div>
+                                <div class="nav__menu-icon" id="nav-menu-icon">
+                                        <i class="ri-menu-line"></i>
+                                </div>
+                        </div>
+                </nav>
+        </header>
+
+        <div class="search" id="search">
+                <form action="" class="search__form">
+                        <i class="ri-search-line search__icon"></i>
+                        <input type="search" placeholder="搜索 (Search)" class="search__input">
+                </form>
+                <i class="ri-close-line search__close" id="search-close"></i>
+        </div>
+
+        <div class="setting search" id="sitting">
+                <div class="setting__box">
+                        <div class="setting__item">
+                                <p class="setting__name" data-key="setting_lang" data-section="header">Language</p>
+                                <div class="two__button">
+                                        <button class="language__item-box left__but" id="english_btn">English</button>
+                                        <button class="language__item-box right__but" id="chinese_btn">中文</button>
+                                </div>
+                        </div>
+                        <div class="setting__item">
+                                <p class="setting__name" data-key="setting_theme" data-section="header">Theme</p>
+                                <div class="two__button">
+                                        <button class="language__item-box left__but">Night</button>
+                                        <button class="language__item-box right__but">Light</button>
+                                </div>
+                        </div>
+                </div>
+                <i class="ri-close-line search__close setting__close" id="setting-close"></i>
+        </div>
+
+        <main class="main">
+                <section class="project-detail section" id="project-detail">
+                        <div class="container content">
+                                <a href="../index.html#projects" class="project-detail__back" data-key="project_back" data-section="main">Back to Projects</a>
+                                <h3 class="section__subtitle" data-key="section_subtitle-projects" data-section="main">My Projects</h3>
+                                <h1 class="section__title" id="project-detail-title"></h1>
+                                <p class="project-detail__time" id="project-detail-time"></p>
+                                <img src="" alt="" class="project-detail__cover" id="project-detail-cover"/>
+                                <p class="project-detail__summary" id="project-detail-summary"></p>
+                                <div class="project-detail__body" id="project-detail-body"></div>
+                                <div class="project-detail__tags" id="project-detail-tags"></div>
+                                <div class="project-detail__actions">
+                                        <!-- 外链按钮先保留。没有 url 时隐藏，后续有站外地址再显示。 -->
+                                        <a href="" class="button project-detail__external" id="project-detail-external" hidden data-key="project_external" data-section="main">Visit Project</a>
+                                        <a href="../index.html#projects" class="button project-detail__back" data-key="project_back" data-section="main">Back to Projects</a>
+                                </div>
+                        </div>
+                </section>
+        </main>
+
+        <footer class="footer">
+                <div class="footer__container container">
+                        <h1 class="footer__title" id="footer-name"></h1>
+                        <ul class="footer__list">
+                                <a class="footer__link home__data-link" id="footer-link-github" hidden>
+                                        <i class="footer__icon ri-github-line"></i>
+                                </a>
+                                <a class="footer__link home__data-link" id="footer-link-stackoverflow" hidden>
+                                        <i class="footer__icon ri-stack-overflow-line"></i>
+                                </a>
+                                <a class="footer__link home__data-link" id="footer-link-linkedin" hidden>
+                                        <i class="footer__icon ri-linkedin-box-line"></i>
+                                </a>
+                        </ul>
+                        <span class="footer__copy">
+                                &#169; <span id="footer-copyright"></span>
+                        </span>
+                </div>
+        </footer>
+
+        <a href="#" class="scroll__up" id="scroll-up">
+                <i class="ri-arrow-up-line"></i>
+        </a>
+
+        <script src="../assets/js/globalData.js"></script>
+        <script src="../assets/js/projectDetail.js" type="module"></script>
+        <script src="../assets/js/change-lan.js" type="module"></script>
+        <script src="../assets/js/main.js"></script>
+</body>
+</html>

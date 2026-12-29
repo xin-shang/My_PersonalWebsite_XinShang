@@ -28,6 +28,26 @@
                         "改完后统一验证：首页没有浏览量；项目量为 8；近期列表不依赖 activityList；旧键不再被页面读取"
                 ]
         },
+        "scrum43Check": {
+                "issue": "SCRUM-43",
+                "status": "列表卡片指向 projects/<slug>.html。外链按钮保留，url 为空时隐藏，并在模板中备注后续使用。",
+                "selfTest": "点击卡片进入对应详情。当前 8 条都没有外链，列表和详情都不显示外链按钮。"
+        },
+        "scrum42Check": {
+                "issue": "SCRUM-42",
+                "status": "已新增 8 个 projects/<slug>.html。页内展示标题、时间、封面、摘要、标签，并预留 Markdown 文稿接口。正文为空时先显示摘要。",
+                "selfTest": "从列表进入详情后刷新，仍是同一项目。直接打开详情地址也能看到该项目。当前文稿无正文，页面不渲染空文章块。"
+        },
+        "scrum41Check": {
+                "issue": "SCRUM-41",
+                "status": "首页筛选按 category 过滤，当前分类用 active-project 和 aria-current 标出。",
+                "selfTest": "选 Main 只剩 main 卡片，再选全部恢复 8 条。当前分类可见。"
+        },
+        "scrum40Check": {
+                "issue": "SCRUM-40",
+                "status": "8 条项目的 slug、分类、封面替代文字已确认。外链目前都为空，清单写在 docs/project-fields.md。",
+                "selfTest": "每条项目都有稳定 slug 和分类。封面 alt 使用当前语言。没有外链时不显示外链按钮。"
+        },
         "scrum39Check": {
                 "issue": "SCRUM-39",
                 "status": "1.0 占位标题和重复标签已从 blogList 与模板中撤下。posts 仍为空，占位文章不进入发布数据。",

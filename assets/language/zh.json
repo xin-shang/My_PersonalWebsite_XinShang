@@ -51,6 +51,9 @@
                 "project_category_side":        "副业",
                 "project_category_hobby":       "兴趣",
                 "project_category_other":       "其他",
+                "project_back":                 "返回项目列表",
+                "project_external":             "访问项目",
+                "project_missing":              "没有找到这个项目。",
 
                 "section_subtitle-blogs":       "我的日志",
                 "section_title-blogs":          "文章和记录",

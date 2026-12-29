@@ -51,6 +51,9 @@
                 "project_category_side":        "Side",
                 "project_category_hobby":       "Hobby",
                 "project_category_other":       "Other",
+                "project_back":                 "Back to Projects",
+                "project_external":             "Visit Project",
+                "project_missing":              "This project could not be found.",
 
                 "section_subtitle-blogs":       "My blogs",
                 "section_title-blogs":          "Articles & Record",

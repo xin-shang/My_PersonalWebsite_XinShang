@@ -1724,6 +1724,101 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 
+/* 项目详情页：沿用主页版心、标题和按钮 */
+.project-detail__back {
+        display: inline-block;
+        color: var(--first-color);
+        font-weight: var(--font-medium);
+        margin-bottom: 1.5rem;
+}
+
+.project-detail__time {
+        text-align: center;
+        color: var(--text-color);
+        margin-bottom: 1.5rem;
+}
+
+.project-detail__cover {
+        display: block;
+        width: 100%;
+        max-height: 28rem;
+        object-fit: cover;
+        border-radius: 1rem;
+        margin-bottom: 1.5rem;
+}
+
+.project-detail__summary,
+.project-detail__body {
+        color: var(--text-color);
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+}
+
+.project-detail__body[hidden] {
+        display: none;
+}
+
+.project-detail__body h1,
+.project-detail__body h2,
+.project-detail__body h3 {
+        color: var(--title-color);
+        margin: 1.25rem 0 .75rem;
+}
+
+.project-detail__body p,
+.project-detail__body ul {
+        margin-bottom: .85rem;
+}
+
+.project-detail__body ul {
+        padding-left: 1.25rem;
+}
+
+.project-detail__body code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: .9em;
+}
+
+.project-detail__body pre {
+        overflow-x: auto;
+        background: var(--body-color-f);
+        border-radius: .75rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+}
+
+.project-detail__tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .5rem;
+        margin-bottom: 1.5rem;
+}
+
+.project-detail__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+}
+
+.project-detail__actions .button {
+        color: var(--body-color-s);
+        margin-bottom: 0;
+}
+
+.project__external {
+        display: block;
+        margin: .75rem auto 0;
+        text-align: center;
+        width: fit-content;
+}
+
+.project__external[hidden],
+.project-detail__external[hidden] {
+        display: none;
+}
+
 /* 其他 */
 @media screen and (max-width: 480px) {
         

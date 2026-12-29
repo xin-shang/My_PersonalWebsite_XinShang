@@ -780,25 +780,29 @@ function timelineContent(data) {
                 const card = document.createElement('div');
                 card.className = 'timeline__card';
 
+                const meta = document.createElement('div');
+                meta.className = 'timeline__meta';
+
                 const date = document.createElement('span');
                 date.className = 'timeline__date';
                 date.textContent = event.date;
-
-                const title = document.createElement('h2');
-                title.className = 'timeline__title';
-                title.textContent = event.title;
 
                 const type = document.createElement('span');
                 type.className = 'timeline__type';
                 type.textContent = timelineTypeText(event.kind);
 
+                const title = document.createElement('h2');
+                title.className = 'timeline__title';
+                title.textContent = event.title;
+
                 const dot = document.createElement('span');
                 dot.className = 'timeline__dot';
                 dot.setAttribute('aria-hidden', 'true');
 
-                card.appendChild(date);
+                meta.appendChild(date);
+                meta.appendChild(type);
+                card.appendChild(meta);
                 card.appendChild(title);
-                card.appendChild(type);
                 item.appendChild(card);
                 item.appendChild(dot);
                 list.appendChild(item);

@@ -975,11 +975,8 @@ input[type="search"]::-webkit-search-cancel-button {
 
 /* 联系 */
 .contact {
-        background-color: var(--body-color-f);
-}
-/* .contact {
         background-color: var(--body-color-s);
-} */
+}
 
 /* 联系 - 容器 */
 .contact__container {

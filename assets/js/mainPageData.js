@@ -411,7 +411,8 @@ async function blogContent(data) {
         const posts = [...publishedPosts(data)]
                 .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
         clearList('blogs_list');
-        renderBlogFilters(posts);
+        // 日志筛选暂时关闭。后续需求：分类和年份可同时生效，选中状态清楚，窄屏也能看完选项。
+        // renderBlogFilters(posts);
 
         if (!posts.length) {
                 const empty = document.createElement('p');
@@ -819,11 +820,12 @@ async function renderLists(data) {
         await blogContent(data);
         timelineContent(data);
         initializeMixitup();
-        initializeBlogMixitup();
+        // 日志筛选暂时关闭。后续需求：分类和年份可同时生效，选中状态清楚，窄屏也能看完选项。
+        // initializeBlogMixitup();
         setUpLinkWork();
-        setUpLinkWork('#blogs_filters .project__item');
-        setUpLinkWork('#blogs_year_filters .project__item');
-        bindBlogFilters();
+        // setUpLinkWork('#blogs_filters .project__item');
+        // setUpLinkWork('#blogs_year_filters .project__item');
+        // bindBlogFilters();
 }
 
 Promise.all([fetchArticleData(), fetchTemplates(), fetchLanguageData(currentLang())]).then(async ([data, templates, languageData]) => {
